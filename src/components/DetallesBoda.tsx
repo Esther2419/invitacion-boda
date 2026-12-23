@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { CalendarPlus, Clock, MapPin, Shirt } from "lucide-react";
 import { BODA_CONFIG, EventoDetalle } from "@/config/boda";
@@ -31,6 +32,18 @@ function EventCard({
       <p className="mt-1 text-sm text-[#2F2A26]/80 sm:text-base">
         {evento.direccion}
       </p>
+
+      {evento.imagenSrc && (
+        <div className="relative mt-4 h-52 w-full overflow-hidden rounded-xl border border-[#B89B6A]/45 sm:h-60">
+          <Image
+            src={evento.imagenSrc}
+            alt={evento.lugar}
+            fill
+            sizes="(max-width: 768px) 100vw, 420px"
+            className="object-cover"
+          />
+        </div>
+      )}
 
       <div className="mt-4 w-full overflow-hidden rounded-xl border border-[#B89B6A]/40 bg-[#F6EFE6]">
         <iframe

@@ -5,6 +5,7 @@ export interface EventoDetalle {
   direccion: string;
   mapsUrl: string;
   embedQuery: string;
+  imagenSrc?: string;
 }
 
 export interface BodaConfig {
@@ -79,6 +80,7 @@ export const BODA_CONFIG: BodaConfig = {
       direccion: "Plaza 27 de Mayo, lado norte — El Paso, Quillacollo",
       mapsUrl: "https://maps.app.goo.gl/rvw1LKW2TgRUeYe7A",
       embedQuery: "-17.3376929,-66.2653156",
+      imagenSrc: "/images/iglesia.jpg",
     },
     recepcion: {
       titulo: "Recepción",
