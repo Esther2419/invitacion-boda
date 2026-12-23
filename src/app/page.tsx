@@ -101,9 +101,24 @@ export default function HomePage() {
       <PortadaSobre onOpen={handleOpenEnvelope} />
       <AudioPlayer isPlaying={isPlaying} onToggle={handleToggleMusic} />
 
-      <main className="paper-texture min-h-dvh px-3 py-6 sm:px-6 sm:py-10">
+      <main className="relative min-h-dvh px-3 py-6 sm:px-6 sm:py-10">
+        {/* Video de fondo detrás de toda la invitación */}
+        {BODA_CONFIG.videoPareja && (
+          <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+            <video
+              src={BODA_CONFIG.videoPareja}
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-[#FDFBF7]/72" />
+          </div>
+        )}
+
         {/* Tarjeta inspirada fielmente en la invitación física */}
-        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#B89B6A]/45 bg-[#FDFBF7] px-4 py-10 shadow-[0_20px_60px_rgba(47,42,38,0.1)] sm:px-10 sm:py-14">
+        <div className="relative z-10 mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#B89B6A]/55 bg-[#FDFBF7]/86 px-4 py-10 shadow-[0_20px_60px_rgba(47,42,38,0.12)] backdrop-blur-[2px] sm:px-10 sm:py-14">
           {/* Marco geométrico dorado diagonal */}
           <svg
             className="pointer-events-none absolute inset-0 z-0 h-full w-full"
@@ -152,9 +167,6 @@ export default function HomePage() {
               <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-[#2F2A26] sm:text-xl">
                 {BODA_CONFIG.novios.fraseBienvenida}
               </p>
-
-              {/* Ilustración en acuarela de los novios acercándose */}
-              <ParejaAcuarela iniciar={isOpened} />
 
               {/* Anillos entrelazados dorados */}
               <div className="my-5 flex justify-center" aria-hidden="true">
@@ -208,8 +220,9 @@ export default function HomePage() {
             {/* Detalles del Evento (Ceremonia, Recepción, Vestimenta, QR) */}
             <DetallesBoda />
 
-            {/* Pie de tarjeta */}
+            {/* Pie de tarjeta con ilustración en acuarela al final */}
             <footer className="border-t border-[#B89B6A]/40 pt-8 text-center">
+              <ParejaAcuarela iniciar={isOpened} />
               <p className="text-3xl font-medium tracking-[0.12em] text-[#A65E4E] italic sm:text-4xl">
                 {BODA_CONFIG.novios.nombresCompletos}
               </p>

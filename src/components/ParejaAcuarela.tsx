@@ -3,33 +3,12 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
-import { BODA_CONFIG } from "@/config/boda";
 
 interface ParejaAcuarelaProps {
   iniciar: boolean;
 }
 
 export default function ParejaAcuarela({ iniciar }: ParejaAcuarelaProps) {
-  if (BODA_CONFIG.videoPareja) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={iniciar ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
-        transition={{ duration: 0.8, delay: 0.35 }}
-        className="mx-auto my-5 w-full max-w-sm overflow-hidden rounded-2xl border border-[#B89B6A]/60 bg-[#FDFBF7] shadow-sm sm:max-w-md"
-      >
-        <video
-          src={BODA_CONFIG.videoPareja}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="aspect-video w-full object-cover"
-        />
-      </motion.div>
-    );
-  }
-
   return (
     <div
       className="relative mx-auto my-4 flex h-48 w-full max-w-sm items-end justify-center overflow-hidden sm:h-56 sm:max-w-md"
