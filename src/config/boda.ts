@@ -70,7 +70,7 @@ export const BODA_CONFIG: BodaConfig = {
     src: "/audio/cancion.mp3",
     titulo: "Nuestra Canción",
   },
-  videoPareja: null as string | null, // Coloca tu clip en public/video/pareja.mp4 y cámbialo a "/video/pareja.mp4"
+  videoPareja: "/video/pareja.mp4",
   eventos: {
     ceremonia: {
       titulo: "Ceremonia Religiosa",
