@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { CalendarPlus, Clock, MapPin, Shirt } from "lucide-react";
+import { CalendarPlus, Clock, MapPin } from "lucide-react";
 import { BODA_CONFIG, EventoDetalle } from "@/config/boda";
 
 function EventCard({
@@ -44,15 +44,6 @@ function EventCard({
           />
         </div>
       )}
-
-      <div className="mt-4 w-full overflow-hidden rounded-xl border border-[#B89B6A]/40 bg-[#F6EFE6]">
-        <iframe
-          title={`Mapa de ${evento.lugar}`}
-          src={`https://maps.google.com/maps?q=${evento.embedQuery}&z=16&output=embed`}
-          referrerPolicy="no-referrer-when-downgrade"
-          style={{ width: "100%", height: "220px", border: 0, display: "block" }}
-        />
-      </div>
 
       <a
         href={evento.mapsUrl}
@@ -117,16 +108,24 @@ export default function DetallesBoda() {
         transition={{ duration: 0.65 }}
         className="rounded-2xl border border-[#B89B6A]/45 bg-white/85 p-6 text-center shadow-xs backdrop-blur-xs sm:p-8"
       >
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#B89B6A]/50 bg-[#FDFBF7]">
-          <Shirt className="h-5 w-5 text-[#A65E4E]" />
-        </div>
-        <p className="mt-3 text-xs font-semibold tracking-[0.24em] text-[#B89B6A] uppercase">
+        <p className="text-xs font-semibold tracking-[0.24em] text-[#B89B6A] uppercase">
           Etiqueta
         </p>
         <h3 className="mt-1 text-3xl font-medium tracking-[0.06em] text-[#A65E4E] italic sm:text-4xl">
           Código de Vestimenta
         </h3>
-        <p className="mt-2 text-xl font-semibold text-[#2F2A26]">
+
+        <div className="mx-auto my-4 w-44 sm:w-52">
+          <Image
+            src="/images/vestimenta.png"
+            alt="Código de vestimenta formal"
+            width={220}
+            height={220}
+            className="h-auto w-full object-contain mix-blend-multiply"
+          />
+        </div>
+
+        <p className="text-xl font-semibold text-[#2F2A26]">
           {BODA_CONFIG.vestimenta.tipo}
         </p>
         <p className="mt-1 text-base text-[#2F2A26]/80">
@@ -135,17 +134,6 @@ export default function DetallesBoda() {
         <p className="mt-1 text-sm italic text-[#A65E4E]">
           {BODA_CONFIG.vestimenta.nota}
         </p>
-
-        <div className="mt-4 flex justify-center gap-3">
-          {BODA_CONFIG.vestimenta.paleta.map((color) => (
-            <span
-              key={color.nombre}
-              title={color.nombre}
-              style={{ backgroundColor: color.hex }}
-              className="h-8 w-8 rounded-full border-2 border-white shadow-sm"
-            />
-          ))}
-        </div>
       </motion.section>
     </div>
   );

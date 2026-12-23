@@ -96,7 +96,7 @@ export default function HomePage() {
 
   return (
     <>
-      <audio ref={audioRef} src={BODA_CONFIG.musica.src} loop preload="none" />
+      <audio ref={audioRef} src={BODA_CONFIG.musica.src} loop preload="auto" />
 
       <PortadaSobre onOpen={handleOpenEnvelope} />
       <AudioPlayer isPlaying={isPlaying} onToggle={handleToggleMusic} />
@@ -229,11 +229,11 @@ export default function HomePage() {
               <div className="relative inline-block">
                 <MariposaDorada className="pointer-events-none absolute top-1/2 -left-16 hidden w-20 -translate-y-1/2 opacity-90 sm:block" />
                 <h1 className="flex flex-col items-center font-serif-elegant text-4xl font-medium tracking-[0.14em] text-[#A65E4E] italic sm:text-6xl">
-                  <span>{BODA_CONFIG.novios.novia}</span>
+                  <span>{BODA_CONFIG.novios.novio}</span>
                   <span className="my-1 text-xl font-normal not-italic text-[#A65E4E] sm:text-2xl">
                     Y
                   </span>
-                  <span>{BODA_CONFIG.novios.novio}</span>
+                  <span>{BODA_CONFIG.novios.novia}</span>
                 </h1>
               </div>
 

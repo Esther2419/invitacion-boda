@@ -52,9 +52,9 @@ export const BODA_CONFIG: BodaConfig = {
   novios: {
     novia: "AURELIA",
     novio: "EDWIN",
-    nombresCompletos: "Aurelia & Edwin",
+    nombresCompletos: "Edwin & Aurelia",
     iniciales: "E & A",
-    hashtag: "#AureliaYEdwin2027",
+    hashtag: "#EdwinYAurelia2027",
     fraseBienvenida:
       "Lo que está destinado a ti, tarde o temprano llega a tu vida.",
     notaCierre:
@@ -69,7 +69,7 @@ export const BODA_CONFIG: BodaConfig = {
   musica: {
     habilitada: true,
     src: "/audio/cancion.mp3",
-    titulo: "Nuestra Canción",
+    titulo: "Can't Help Falling in Love",
   },
   videoPareja: "/video/parejam.mp4",
   eventos: {

@@ -12,7 +12,7 @@ export default function ParejaAcuarela({ iniciar }: ParejaAcuarelaProps) {
   return (
     <div
       className="relative mx-auto my-4 flex h-48 w-full max-w-sm items-end justify-center overflow-hidden sm:h-56 sm:max-w-md"
-      aria-label="Ilustración animada de Aurelia y Edwin encontrándose"
+      aria-label="Ilustración animada de Edwin y Aurelia encontrándose"
     >
       {/* Suelo sutil dorado bajo los novios */}
       <motion.div
