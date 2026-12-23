@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --borgona: #5A0F1B;
+  --borgona-oscuro: #3A0810;
+  --crema: #F6EFE6;
+  --dorado: #C8A24A;
+  --dorado-brillante: #E5C97B;
+}
+
+@theme inline {
+  --font-script: var(--font-great-vibes), "Brush Script MT", cursive;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --color-borgona: #5A0F1B;
+  --color-borgona-oscuro: #3A0810;
+  --color-crema: #F6EFE6;
+  --color-dorado: #C8A24A;
+  --color-dorado-brillante: #E5C97B;
+}
+
+body {
+  font-family: var(--font-cormorant), Georgia, serif;
+  background-color: var(--crema);
+  color: var(--borgona-oscuro);
+}
+
+.font-script {
+  font-family: var(--font-great-vibes), cursive;
+}
+
+.font-serif-elegant {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+/* Textura sutil de papel elegante */
+.paper-texture {
+  background-color: #F6EFE6;
+  background-image:
+    radial-gradient(rgba(90, 15, 27, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(200, 162, 74, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
