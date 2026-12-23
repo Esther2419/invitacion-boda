@@ -42,7 +42,7 @@ const WEDDING_CONFIG = {
       time: "Después de la ceremonia",
       place: "Raquet Wally Anghelo",
       address: "Calle Forrestal, Av. Tercera, zona Amancayas",
-      mapsUrl: "https://maps.google.com/?q=Raquet+Wally+Anghelo+Calle+Forrestal+Amancayas"
+      mapsUrl: "https://maps.app.goo.gl/YNGNnLRLhERXe1q88"
     }
   },
 
