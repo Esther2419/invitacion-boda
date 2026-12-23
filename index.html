@@ -2,11 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Invitación de Boda — Aurelia & Edwin</title>
-  <meta name="description" content="Sábado 2 de enero de 2027 — Aurelia y Edwin. Confirma tu asistencia aquí." />
+  <meta name="description" content="Sábado 2 de enero de 2027 — Aurelia y Edwin. Invitación de boda." />
 
-  <!-- Google Fonts: Tipografía editorial y caligráfica similar a la invitación física -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -15,21 +15,23 @@
 </head>
 <body class="envelope-locked">
 
-  <!-- PORTADA ANIMADA (TARJETA CALADA ROJA CON LISTÓN DORADO, CORAZONES E INICIALES E & A) -->
+  <!-- PORTADA ANIMADA 3D (TARJETA CALADA ROJA CON LISTÓN DORADO, CORAZONES E INICIALES E & A) -->
   <div id="envelopeOverlay" class="envelope-overlay" role="button" tabindex="0" aria-label="Abrir invitación de boda">
     <div class="envelope-stage">
-      <!-- Tarjeta interior crema con borde dorado y monograma E & A -->
+      <!-- Tarjeta interior crema con borde dorado -->
       <div class="envelope-inner-card">
         <div class="inner-gold-border"></div>
         <div class="inner-card-content">
           <p class="inner-kicker">Nuestra Boda</p>
           <span class="monogram-letters">E <span class="monogram-amp">&amp;</span> A</span>
-          <div class="inner-hearts" aria-hidden="true">♡ ♡</div>
+          <div class="inner-divider"></div>
+          <p class="inner-date">02 · 01 · 2027</p>
         </div>
       </div>
 
-      <!-- Puerta Izquierda roja con encaje calado -->
-      <div class="envelope-door left">
+      <!-- Puerta Izquierda 3D roja con encaje calado -->
+      <div class="envelope-door left" id="doorLeft">
+        <div class="door-shadow"></div>
         <svg class="lace-svg left-lace" viewBox="0 0 240 600" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <pattern id="laceFiligreeL" width="60" height="80" patternUnits="userSpaceOnUse">
@@ -40,13 +42,14 @@
             </pattern>
           </defs>
           <path d="M0 0 L150 0 C215 90, 225 190, 175 300 C225 410, 215 510, 150 600 L0 600 Z" fill="#68101c"/>
-          <path d="M125 0 C190 90, 200 190, 150 300 C200 410, 190 510, 125 600 L215 600 C240 500, 240 100, 215 0 Z" fill="url(#laceFiligreeL)" opacity="0.92"/>
+          <path d="M125 0 C190 90, 200 190, 150 300 C200 410, 190 510, 125 600 L215 600 C240 500, 240 100, 215 0 Z" fill="url(#laceFiligreeL)" opacity="0.95"/>
           <path d="M148 0 C212 90, 222 190, 172 300 C222 410, 212 510, 148 600" fill="none" stroke="#450710" stroke-width="3"/>
         </svg>
       </div>
 
-      <!-- Puerta Derecha roja con encaje calado -->
-      <div class="envelope-door right">
+      <!-- Puerta Derecha 3D roja con encaje calado -->
+      <div class="envelope-door right" id="doorRight">
+        <div class="door-shadow"></div>
         <svg class="lace-svg right-lace" viewBox="0 0 240 600" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <pattern id="laceFiligreeR" width="60" height="80" patternUnits="userSpaceOnUse">
@@ -57,16 +60,16 @@
             </pattern>
           </defs>
           <path d="M240 0 L90 0 C25 90, 15 190, 65 300 C15 410, 25 510, 90 600 L240 600 Z" fill="#68101c"/>
-          <path d="M115 0 C50 90, 40 190, 90 300 C40 410, 50 510, 115 600 L25 600 C0 500, 0 100, 25 0 Z" fill="url(#laceFiligreeR)" opacity="0.92"/>
+          <path d="M115 0 C50 90, 40 190, 90 300 C40 410, 50 510, 115 600 L25 600 C0 500, 0 100, 25 0 Z" fill="url(#laceFiligreeR)" opacity="0.95"/>
           <path d="M92 0 C28 90, 18 190, 68 300 C18 410, 28 510, 92 600" fill="none" stroke="#450710" stroke-width="3"/>
         </svg>
       </div>
 
       <!-- Listón Dorado Horizontal -->
-      <div class="envelope-ribbon"></div>
+      <div class="envelope-ribbon" id="envelopeRibbon"></div>
 
       <!-- Moño Dorado Central con Dije de Dos Corazones Dorados -->
-      <div class="envelope-bow" aria-hidden="true">
+      <div class="envelope-bow" id="envelopeBow" aria-hidden="true">
         <svg viewBox="0 0 240 175" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="goldSilk" x1="0" y1="0" x2="1" y2="1">
@@ -79,15 +82,11 @@
               <stop offset="100%" stop-color="#7c5a0b"/>
             </linearGradient>
           </defs>
-          <!-- Colas del moño -->
           <path d="M110 66 L54 148 L82 135 L94 156 L118 72 Z" fill="url(#goldDark)"/>
           <path d="M130 66 L186 148 L158 135 L146 156 L122 72 Z" fill="url(#goldDark)"/>
-          <!-- Lazos izquierdo y derecho -->
           <path d="M114 60 C74 16, 22 26, 28 62 C34 94, 84 86, 114 66 Z" fill="url(#goldSilk)" stroke="#f9ebaa" stroke-width="1.2"/>
           <path d="M126 60 C166 16, 218 26, 212 62 C206 94, 156 86, 126 66 Z" fill="url(#goldSilk)" stroke="#f9ebaa" stroke-width="1.2"/>
-          <!-- Nudo central -->
           <rect x="108" y="49" width="24" height="28" rx="8" fill="url(#goldSilk)" stroke="#fff1b8" stroke-width="1.3"/>
-          <!-- Dos corazones dorados entrelazados colgando del nudo -->
           <circle cx="120" cy="80" r="4.5" stroke="#f7e38d" stroke-width="2" fill="none"/>
           <path d="M110 92 C104 84, 92 86, 92 95 C92 104, 110 116, 110 116 C110 116, 128 104, 128 95 C128 86, 116 84, 110 92 Z" stroke="#f7e38d" stroke-width="3.2" fill="none"/>
           <path d="M130 92 C124 84, 112 86, 112 95 C112 104, 130 116, 130 116 C130 116, 148 104, 148 95 C148 86, 136 84, 130 92 Z" stroke="#d4af37" stroke-width="3.2" fill="none"/>
@@ -95,15 +94,17 @@
       </div>
 
       <!-- Indicación para abrir -->
-      <div class="envelope-prompt">
+      <div class="envelope-prompt" id="envelopePrompt">
         <span>Toca para abrir nuestra invitación</span>
       </div>
     </div>
   </div>
 
-  <!-- Botón flotante de música -->
+  <!-- Contenedor de pétalos animados -->
+  <div id="petalsContainer" class="petals-container" aria-hidden="true"></div>
+
+  <!-- Control de música sin íconos -->
   <button id="musicToggle" class="music-btn" aria-label="Reproducir o pausar música" title="Música">
-    <span class="music-icon">♪</span>
     <span class="music-label">Música</span>
   </button>
   <audio id="bgMusic" loop preload="none"></audio>
@@ -111,17 +112,17 @@
   <!-- Navegación rápida -->
   <nav class="navbar" id="navbar">
     <a href="#inicio" class="nav-brand" data-config="couple.fullNames">Aurelia &amp; Edwin</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">Menú</button>
     <ul class="nav-links" id="navLinks">
       <li><a href="#cuenta-regresiva">Fecha</a></li>
-      <li><a href="#evento">Ubicación</a></li>
+      <li><a href="#ceremonia">Ceremonia</a></li>
+      <li><a href="#recepcion">Recepción</a></li>
       <li><a href="#vestimenta">Vestimenta</a></li>
     </ul>
   </nav>
 
-  <!-- 1. PORTADA (HERO) inspirada en la invitación física -->
+  <!-- SECCIÓN 1: PORTADA PRINCIPAL -->
   <header id="inicio" class="hero">
-    <!-- Marco geométrico dorado diagonal como la invitación física -->
     <div class="hero-card-wrapper">
       <svg class="hero-geo-svg" viewBox="0 0 600 820" preserveAspectRatio="none" aria-hidden="true">
         <line x1="120" y1="60" x2="540" y2="12" stroke="#b89b6a" stroke-width="1.6" />
@@ -134,44 +135,41 @@
         <line x1="135" y1="72" x2="565" y2="25" stroke="#b89b6a" stroke-width="1.1" opacity="0.7" />
       </svg>
 
-      <!-- Arreglo floral acuarela izquierdo -->
       <img src="assets/images/flores-izquierda.jpg" alt="" class="hero-floral-left" aria-hidden="true" />
 
-      <div class="hero-content fade-in">
-      <p class="hero-date" data-config="date.displayDate">Sábado 2 de enero de 2027</p>
-      <p class="hero-quote" data-config="couple.welcomeQuote">
-        Lo que está destinado a ti, tarde o temprano llega a tu vida.
-      </p>
+      <div class="hero-content">
+        <p class="hero-date" data-config="date.displayDate">Sábado 2 de enero de 2027</p>
+        <p class="hero-quote" data-config="couple.welcomeQuote">
+          Lo que está destinado a ti, tarde o temprano llega a tu vida.
+        </p>
 
-      <!-- Anillos entrelazados dorados -->
-      <div class="hero-rings" aria-hidden="true">
-        <svg width="74" height="38" viewBox="0 0 74 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="26" cy="19" r="15" stroke="#b89b6a" stroke-width="2.2"/>
-          <circle cx="48" cy="19" r="15" stroke="#b89b6a" stroke-width="2.2"/>
-        </svg>
-      </div>
+        <div class="hero-rings" aria-hidden="true">
+          <svg width="70" height="36" viewBox="0 0 74 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="26" cy="19" r="15" stroke="#b89b6a" stroke-width="2.2"/>
+            <circle cx="48" cy="19" r="15" stroke="#b89b6a" stroke-width="2.2"/>
+          </svg>
+        </div>
 
-      <h1 class="hero-title">
-        <span data-config="couple.partner1">AURELIA</span>
-        <span class="hero-amp">Y</span>
-        <span data-config="couple.partner2">EDWIN</span>
-      </h1>
+        <h1 class="hero-title">
+          <span data-config="couple.partner1">AURELIA</span>
+          <span class="hero-amp">Y</span>
+          <span data-config="couple.partner2">EDWIN</span>
+        </h1>
 
-      <div class="hero-divider"><span></span></div>
+        <div class="hero-divider"></div>
 
-      <p class="hero-closing" data-config="couple.closingNote">
-        Nuestra mayor alegría será compartir este momento especial con ustedes.
-      </p>
+        <p class="hero-closing" data-config="couple.closingNote">
+          Nuestra mayor alegría será compartir este momento especial con ustedes.
+        </p>
 
-      <a href="#evento" class="btn btn-primary">Ver Ubicación y Detalles</a>
+        <a href="#ceremonia" class="btn btn-primary">Ver Ubicación y Detalles</a>
       </div>
     </div>
-    <a href="#cuenta-regresiva" class="scroll-down" aria-label="Bajar">↓</a>
   </header>
 
-  <!-- 2. CUENTA REGRESIVA -->
+  <!-- SECCIÓN 2: CUENTA REGRESIVA -->
   <section id="cuenta-regresiva" class="section section-cream">
-    <div class="container text-center reveal">
+    <div class="container narrow text-center reveal">
       <p class="section-subtitle">Sábado 2 de enero de 2027</p>
       <h2 class="section-title">Falta muy poco</h2>
       <div class="countdown-grid" id="countdown">
@@ -185,70 +183,69 @@
         </div>
         <div class="countdown-box">
           <span id="minutes" class="countdown-number">00</span>
-          <span class="countdown-label">Minutos</span>
+          <span class="countdown-label">Min</span>
         </div>
         <div class="countdown-box">
           <span id="seconds" class="countdown-number">00</span>
-          <span class="countdown-label">Segundos</span>
+          <span class="countdown-label">Seg</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. CUÁNDO Y DÓNDE -->
-  <section id="evento" class="section">
-    <div class="container reveal">
+  <!-- SECCIÓN 3: CEREMONIA RELIGIOSA -->
+  <section id="ceremonia" class="section">
+    <div class="container narrow reveal">
       <div class="text-center">
-        <p class="section-subtitle">Acompáñanos</p>
-        <h2 class="section-title">Cuándo y Dónde</h2>
+        <p class="section-subtitle">Primer Momento</p>
+        <h2 class="section-title" data-config="events.ceremony.title">Ceremonia Religiosa</h2>
       </div>
-
-      <div class="cards-grid two-cols">
-        <!-- Ceremonia -->
-        <article class="card event-card">
-          <div class="card-icon">⛪</div>
-          <h3 data-config="events.ceremony.title">Ceremonia Religiosa</h3>
-          <p class="event-time" data-config="events.ceremony.time">13:30 hrs</p>
-          <p class="event-place" data-config="events.ceremony.place">Parroquia Santiago Apóstol de El Paso</p>
-          <p class="event-address" data-config="events.ceremony.address">Plaza 27 de Mayo, lado norte — El Paso, Quillacollo</p>
-          <div class="map-embed">
-            <iframe
-              title="Mapa de Parroquia Santiago Apóstol de El Paso"
-              src="https://maps.google.com/maps?q=-17.3376929,-66.2653156&z=16&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-          </div>
-          <a id="ceremonyMapBtn" href="https://maps.app.goo.gl/rvw1LKW2TgRUeYe7A" target="_blank" rel="noopener" class="btn btn-outline">Ver en Google Maps</a>
-        </article>
-
-        <!-- Recepción -->
-        <article class="card event-card">
-          <div class="card-icon">🥂</div>
-          <h3 data-config="events.reception.title">Recepción</h3>
-          <p class="event-time" data-config="events.reception.time">Después de la ceremonia</p>
-          <p class="event-place" data-config="events.reception.place">Raquet Wally Anghelo</p>
-          <p class="event-address" data-config="events.reception.address">Calle Forrestal, Av. Tercera, zona Amancayas</p>
-          <div class="map-embed">
-            <iframe
-              title="Mapa de Raquet Wally Anghelo"
-              src="https://maps.google.com/maps?q=-17.3833254,-66.093231&z=16&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-          </div>
-          <a id="receptionMapBtn" href="https://maps.app.goo.gl/YNGNnLRLhERXe1q88" target="_blank" rel="noopener" class="btn btn-outline">Ver en Google Maps</a>
-        </article>
-      </div>
-
-      <div class="text-center mt-2">
-        <button id="addToCalendarBtn" class="btn btn-secondary">📅 Agregar recordatorio a Google Calendar</button>
-      </div>
+      <article class="card event-card">
+        <p class="event-time" data-config="events.ceremony.time">13:30 hrs</p>
+        <p class="event-place" data-config="events.ceremony.place">Parroquia Santiago Apóstol de El Paso</p>
+        <p class="event-address" data-config="events.ceremony.address">Plaza 27 de Mayo, lado norte — El Paso, Quillacollo</p>
+        <div class="map-embed">
+          <iframe
+            title="Mapa de Parroquia Santiago Apóstol de El Paso"
+            src="https://maps.google.com/maps?q=-17.3376929,-66.2653156&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <a id="ceremonyMapBtn" href="https://maps.app.goo.gl/rvw1LKW2TgRUeYe7A" target="_blank" rel="noopener" class="btn btn-outline">Ver en Google Maps</a>
+      </article>
     </div>
   </section>
 
-  <!-- 4. CÓDIGO DE VESTIMENTA -->
-  <section id="vestimenta" class="section section-cream">
+  <!-- SECCIÓN 4: RECEPCIÓN -->
+  <section id="recepcion" class="section section-cream">
+    <div class="container narrow reveal">
+      <div class="text-center">
+        <p class="section-subtitle">Segundo Momento</p>
+        <h2 class="section-title" data-config="events.reception.title">Recepción</h2>
+      </div>
+      <article class="card event-card">
+        <p class="event-time" data-config="events.reception.time">Después de la ceremonia</p>
+        <p class="event-place" data-config="events.reception.place">Raquet Wally Anghelo</p>
+        <p class="event-address" data-config="events.reception.address">Calle Forrestal, Av. Tercera, zona Amancayas</p>
+        <div class="map-embed">
+          <iframe
+            title="Mapa de Raquet Wally Anghelo"
+            src="https://maps.google.com/maps?q=-17.3833254,-66.093231&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="event-actions">
+          <a id="receptionMapBtn" href="https://maps.app.goo.gl/YNGNnLRLhERXe1q88" target="_blank" rel="noopener" class="btn btn-outline">Ver en Google Maps</a>
+          <button id="addToCalendarBtn" class="btn btn-secondary">Agendar en Google Calendar</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: CÓDIGO DE VESTIMENTA -->
+  <section id="vestimenta" class="section">
     <div class="container narrow text-center reveal">
       <p class="section-subtitle">Etiqueta</p>
       <h2 class="section-title">Código de Vestimenta</h2>
@@ -274,6 +271,9 @@
       Nuestra mayor alegría será compartir este momento especial con ustedes.
     </p>
   </footer>
+
+  <!-- GSAP para animaciones 3D realistas -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 
   <!-- Scripts -->
   <script src="js/config.js"></script>

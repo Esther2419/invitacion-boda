@@ -36,21 +36,16 @@ body.envelope-locked {
   overflow: hidden;
 }
 
-/* Portada Animada (Sobre Rojo con Listón Dorado e Iniciales E & A) */
+/* Portada Animada 3D (Tarjeta Calada Roja con Listón Dorado e Iniciales E & A) */
 .envelope-overlay {
   position: fixed;
   inset: 0;
+  height: 100dvh;
   z-index: 9999;
   cursor: pointer;
   overflow: hidden;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-}
-
-.envelope-overlay.opened {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.45s ease;
 }
 
 .envelope-stage {
@@ -59,26 +54,28 @@ body.envelope-locked {
   height: 100%;
   display: flex;
   background: #f5ede2;
+  perspective: 1800px;
+  transform-style: preserve-3d;
 }
 
 /* Tarjeta crema interior que se ve en el centro entre el encaje calado */
 .envelope-inner-card {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at top right, rgba(158, 91, 72, 0.14), transparent 36%),
-              radial-gradient(circle at bottom left, rgba(158, 91, 72, 0.14), transparent 36%),
+  background: radial-gradient(circle at top right, rgba(158, 91, 72, 0.16), transparent 38%),
+              radial-gradient(circle at bottom left, rgba(158, 91, 72, 0.16), transparent 38%),
               #f7efe4;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: clamp(3.5rem, 11vh, 6.5rem);
+  padding-top: clamp(3rem, 11vh, 6.5rem);
   z-index: 1;
 }
 
 .inner-gold-border {
   position: absolute;
-  inset: 18px;
-  border: 1.5px solid rgba(201, 163, 78, 0.7);
+  inset: 16px;
+  border: 1.5px solid rgba(201, 163, 78, 0.72);
   pointer-events: none;
 }
 
@@ -97,11 +94,18 @@ body.envelope-locked {
   margin-bottom: 0.15rem;
 }
 
-.inner-hearts {
-  font-size: 1.2rem;
-  color: #9e5b48;
-  letter-spacing: 0.25rem;
-  margin-top: 0.25rem;
+.inner-divider {
+  width: 80px;
+  height: 1px;
+  background: rgba(197, 155, 39, 0.7);
+  margin: 0.45rem auto;
+}
+
+.inner-date {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  color: #7d4739;
 }
 
 .envelope-door {
@@ -110,8 +114,26 @@ body.envelope-locked {
   height: 100%;
   background: transparent;
   z-index: 2;
-  transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1) 0.22s;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
   overflow: hidden;
+}
+
+.envelope-door.left {
+  transform-origin: left center;
+}
+
+.envelope-door.right {
+  transform-origin: right center;
+}
+
+.door-shadow {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .lace-svg {
@@ -916,6 +938,32 @@ a {
   opacity: 0.8;
 }
 
+/* Pétalos cayendo al abrir */
+.petals-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 950;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 14px;
+  height: 18px;
+  border-radius: 70% 10% 70% 10%;
+  opacity: 0.85;
+  will-change: transform, opacity;
+}
+
+.event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
 /* Reveal animation */
 .reveal {
   opacity: 0;
@@ -928,10 +976,25 @@ a {
   transform: translateY(0);
 }
 
-/* Responsive */
+/* Responsive móvil prioritario */
 @media (max-width: 768px) {
+  .navbar {
+    padding: 0.75rem 1.15rem;
+  }
+
+  .nav-brand {
+    font-size: 1.2rem;
+  }
+
   .nav-toggle {
     display: block;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
   }
 
   .nav-links {
@@ -945,10 +1008,15 @@ a {
     padding: 1.25rem 5%;
     border-bottom: 1px solid var(--border);
     gap: 1rem;
+    text-align: center;
   }
 
   .nav-links.open {
     display: flex;
+  }
+
+  .section {
+    padding: 3.5rem 0;
   }
 
   .two-cols,
@@ -958,17 +1026,66 @@ a {
   }
 
   .countdown-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.45rem;
+  }
+
+  .countdown-box {
+    padding: 0.9rem 0.25rem;
+  }
+
+  .countdown-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero {
+    padding: 4.5rem 0.75rem 2.5rem;
+    min-height: 92dvh;
   }
 
   .hero-card-wrapper {
-    padding: 3rem 1.5rem 3rem 5.5rem;
-    min-height: 540px;
+    padding: 2.2rem 1rem;
+    min-height: 480px;
+  }
+
+  .hero-content {
+    background: rgba(253, 251, 247, 0.82);
+    backdrop-filter: blur(4px);
+    border-radius: 14px;
+    padding: 1.5rem 1.15rem;
   }
 
   .hero-floral-left {
-    width: 145px;
-    left: -24px;
-    opacity: 0.92;
+    width: 118px;
+    left: -18px;
+    opacity: 0.82;
+  }
+
+  .envelope-prompt {
+    white-space: normal;
+    max-width: 86%;
+    text-align: center;
+    font-size: 0.74rem;
+    padding: 0.6rem 1.1rem;
+  }
+
+  .card {
+    padding: 1.35rem 1rem;
+  }
+
+  .map-embed {
+    height: 185px;
+  }
+
+  .event-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .music-btn {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.55rem 0.95rem;
   }
 }

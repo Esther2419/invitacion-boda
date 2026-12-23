@@ -30,22 +30,65 @@
   }
 
   const envelopeOverlay = document.getElementById("envelopeOverlay");
+  const doorLeft = document.getElementById("doorLeft");
+  const doorRight = document.getElementById("doorRight");
+  const envelopeRibbon = document.getElementById("envelopeRibbon");
+  const envelopeBow = document.getElementById("envelopeBow");
+  const envelopePrompt = document.getElementById("envelopePrompt");
+  const petalsContainer = document.getElementById("petalsContainer");
+
+  function launchPetals() {
+    if (!petalsContainer || typeof gsap === "undefined") return;
+    const colors = ["#7a1622", "#9e5b48", "#f4e6d8", "#d4af37"];
+    for (let i = 0; i < 24; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      petal.style.background = colors[i % colors.length];
+      petal.style.left = `${Math.random() * 100}%`;
+      petalsContainer.appendChild(petal);
+
+      gsap.to(petal, {
+        y: window.innerHeight + 60,
+        x: (Math.random() - 0.5) * 160,
+        rotation: Math.random() * 540 - 270,
+        opacity: 0,
+        duration: 3.2 + Math.random() * 2.2,
+        delay: Math.random() * 0.9,
+        ease: "sine.inOut",
+        onComplete: () => petal.remove()
+      });
+    }
+  }
+
   if (envelopeOverlay) {
     let isOpening = false;
     const openEnvelope = () => {
       if (isOpening) return;
       isOpening = true;
       startBackgroundMusic();
-      envelopeOverlay.classList.add("opening");
       document.body.classList.remove("envelope-locked");
 
-      setTimeout(() => {
-        envelopeOverlay.classList.add("opened");
-      }, 1150);
+      if (typeof gsap !== "undefined") {
+        const tl = gsap.timeline({
+          onComplete: () => {
+            envelopeOverlay.classList.add("hidden");
+          }
+        });
 
-      setTimeout(() => {
-        envelopeOverlay.classList.add("hidden");
-      }, 1600);
+        tl.to(envelopePrompt, { opacity: 0, y: 10, duration: 0.3, ease: "power2.out" }, 0)
+          .to(envelopeBow, { scale: 0.82, y: -16, opacity: 0, duration: 0.45, ease: "power2.in" }, 0.05)
+          .to(envelopeRibbon, { scaleX: 1.08, opacity: 0, duration: 0.45, ease: "power2.inOut" }, 0.15)
+          .to(doorLeft, { rotationY: -112, duration: 1.35, ease: "power3.inOut" }, 0.35)
+          .to(doorRight, { rotationY: 112, duration: 1.35, ease: "power3.inOut" }, 0.35)
+          .to(".door-shadow", { backgroundColor: "rgba(0, 0, 0, 0.32)", duration: 1.0, ease: "power2.inOut" }, 0.35)
+          .call(launchPetals, null, 0.65)
+          .to(".envelope-inner-card", { scale: 1.06, opacity: 0, duration: 0.75, ease: "power2.out" }, 1.1)
+          .to(envelopeOverlay, { opacity: 0, duration: 0.45, ease: "power1.out" }, 1.35);
+      } else {
+        envelopeOverlay.classList.add("opening");
+        setTimeout(() => envelopeOverlay.classList.add("opened"), 1150);
+        setTimeout(() => envelopeOverlay.classList.add("hidden"), 1600);
+      }
     };
 
     envelopeOverlay.addEventListener("click", openEnvelope);
