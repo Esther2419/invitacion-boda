@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { CalendarPlus, Clock, MapPin, QrCode, Shirt } from "lucide-react";
+import { CalendarPlus, Clock, MapPin, Shirt } from "lucide-react";
 import { BODA_CONFIG, EventoDetalle } from "@/config/boda";
 
 function EventCard({
@@ -39,13 +38,15 @@ function EventCard({
         {evento.direccion}
       </p>
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-[#B89B6A]/40">
+      <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#B89B6A]/40 bg-[#F6EFE6]">
         <iframe
           title={`Mapa de ${evento.lugar}`}
           src={`https://maps.google.com/maps?q=${evento.embedQuery}&z=16&output=embed`}
+          width="100%"
+          height="100%"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="h-48 w-full border-0 sm:h-56"
+          className="absolute inset-0 h-full w-full border-0"
         />
       </div>
 
@@ -140,44 +141,6 @@ export default function DetallesBoda() {
               className="h-8 w-8 rounded-full border-2 border-white shadow-sm"
             />
           ))}
-        </div>
-      </motion.section>
-
-      {/* Espacio para Código QR */}
-      <motion.section
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.65 }}
-        className="rounded-2xl border border-[#B89B6A]/45 bg-white/85 p-6 text-center shadow-xs backdrop-blur-xs sm:p-8"
-      >
-        <p className="text-xs font-semibold tracking-[0.24em] text-[#B89B6A] uppercase">
-          Acceso Rápido
-        </p>
-        <h3 className="mt-1 text-3xl font-medium tracking-[0.06em] text-[#A65E4E] italic sm:text-4xl">
-          {BODA_CONFIG.qr.titulo}
-        </h3>
-        <p className="mt-1 text-sm text-[#2F2A26]/80 sm:text-base">
-          {BODA_CONFIG.qr.subtitulo}
-        </p>
-
-        <div className="mx-auto mt-5 flex h-44 w-44 flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#B89B6A]/70 bg-[#FDFBF7] p-3">
-          {BODA_CONFIG.qr.imagenSrc ? (
-            <Image
-              src={BODA_CONFIG.qr.imagenSrc}
-              alt="Código QR de la boda"
-              width={160}
-              height={160}
-              className="h-full w-full rounded-lg object-contain"
-            />
-          ) : (
-            <>
-              <QrCode className="h-14 w-14 text-[#A65E4E]/75" />
-              <span className="mt-2 text-xs font-medium text-[#2F2A26]/70">
-                {BODA_CONFIG.qr.nota}
-              </span>
-            </>
-          )}
         </div>
       </motion.section>
     </div>
