@@ -12,13 +12,7 @@ function EventCard({
   etiqueta: string;
 }) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.65 }}
-      className="rounded-2xl border border-[#B89B6A]/45 bg-white/85 p-5 text-center shadow-xs backdrop-blur-xs sm:p-7"
-    >
+    <article className="rounded-2xl border border-[#B89B6A]/45 bg-white/90 p-5 text-center shadow-xs sm:p-7">
       <p className="text-xs font-semibold tracking-[0.24em] text-[#B89B6A] uppercase">
         {etiqueta}
       </p>
@@ -38,15 +32,12 @@ function EventCard({
         {evento.direccion}
       </p>
 
-      <div className="relative mt-4 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#B89B6A]/40 bg-[#F6EFE6]">
+      <div className="mt-4 w-full overflow-hidden rounded-xl border border-[#B89B6A]/40 bg-[#F6EFE6]">
         <iframe
           title={`Mapa de ${evento.lugar}`}
           src={`https://maps.google.com/maps?q=${evento.embedQuery}&z=16&output=embed`}
-          width="100%"
-          height="100%"
-          loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="absolute inset-0 h-full w-full border-0"
+          style={{ width: "100%", height: "220px", border: 0, display: "block" }}
         />
       </div>
 
@@ -59,7 +50,7 @@ function EventCard({
         <MapPin className="h-4 w-4 text-[#F6EFE6]" />
         <span>Ver Ubicación en Google Maps</span>
       </a>
-    </motion.article>
+    </article>
   );
 }
 
