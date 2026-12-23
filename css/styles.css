@@ -58,76 +58,82 @@ body.envelope-locked {
   width: 100%;
   height: 100%;
   display: flex;
+  background: #f5ede2;
+}
+
+/* Tarjeta crema interior que se ve en el centro entre el encaje calado */
+.envelope-inner-card {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(158, 91, 72, 0.14), transparent 36%),
+              radial-gradient(circle at bottom left, rgba(158, 91, 72, 0.14), transparent 36%),
+              #f7efe4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: clamp(3.5rem, 11vh, 6.5rem);
+  z-index: 1;
+}
+
+.inner-gold-border {
+  position: absolute;
+  inset: 18px;
+  border: 1.5px solid rgba(201, 163, 78, 0.7);
+  pointer-events: none;
+}
+
+.inner-card-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+  padding: 0 1rem;
+}
+
+.inner-kicker {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  color: #5c1a22;
+  margin-bottom: 0.15rem;
+}
+
+.inner-hearts {
+  font-size: 1.2rem;
+  color: #9e5b48;
+  letter-spacing: 0.25rem;
+  margin-top: 0.25rem;
 }
 
 .envelope-door {
   position: relative;
   width: 50%;
   height: 100%;
-  background: linear-gradient(145deg, #8e1d28 0%, #6f121b 55%, #4f0a11 100%);
+  background: transparent;
+  z-index: 2;
   transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1) 0.22s;
   overflow: hidden;
 }
 
-.envelope-door.left {
-  border-right: 1px solid rgba(255, 224, 150, 0.22);
-  box-shadow: inset -12px 0 30px rgba(0, 0, 0, 0.28);
-}
-
-.envelope-door.right {
-  border-left: 1px solid rgba(0, 0, 0, 0.35);
-  box-shadow: inset 12px 0 30px rgba(0, 0, 0, 0.28);
-}
-
-/* Pliegues diagonales del sobre como en la referencia */
-.envelope-door.left .door-crease {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom right, transparent 49.5%, rgba(0, 0, 0, 0.22) 50%, rgba(255, 215, 140, 0.08) 50.4%, transparent 51%),
-    linear-gradient(to top right, transparent 49.5%, rgba(0, 0, 0, 0.22) 50%, rgba(255, 215, 140, 0.08) 50.4%, transparent 51%);
-  pointer-events: none;
-}
-
-.envelope-door.right .door-crease {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom left, transparent 49.5%, rgba(0, 0, 0, 0.22) 50%, rgba(255, 215, 140, 0.08) 50.4%, transparent 51%),
-    linear-gradient(to top left, transparent 49.5%, rgba(0, 0, 0, 0.22) 50%, rgba(255, 215, 140, 0.08) 50.4%, transparent 51%);
-  pointer-events: none;
-}
-
-/* Monograma dorado E & A en la parte superior derecha */
-.envelope-monogram {
-  position: absolute;
-  top: 10%;
-  left: 8%;
-  right: 8%;
-  text-align: center;
-  z-index: 2;
+.lace-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(35, 3, 8, 0.45));
 }
 
 .monogram-letters {
   display: inline-block;
   font-family: 'Great Vibes', var(--font-serif);
-  font-size: clamp(3rem, 8.5vw, 5.6rem);
+  font-size: clamp(3.2rem, 9.5vw, 5.8rem);
   line-height: 1.05;
-  color: #f3d778;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 1px rgba(255, 240, 180, 0.6);
+  color: #c59b27;
+  text-shadow: 0 1px 2px rgba(90, 62, 10, 0.22);
   letter-spacing: 0.04em;
 }
 
 .monogram-amp {
   font-size: 0.72em;
   vertical-align: middle;
-}
-
-.monogram-branch {
-  display: block;
-  width: clamp(110px, 24vw, 180px);
-  margin: 0.15rem auto 0;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
 }
 
 /* Listón dorado satinado horizontal */
@@ -211,6 +217,11 @@ body.envelope-locked {
 
 .envelope-overlay.opening .envelope-door.right {
   transform: translateX(103%);
+}
+
+.envelope-overlay.opening .envelope-inner-card {
+  opacity: 0;
+  transition: opacity 0.7s ease 0.45s;
 }
 
 h1, h2, h3, h4 {

@@ -15,36 +15,59 @@
 </head>
 <body class="envelope-locked">
 
-  <!-- PORTADA ANIMADA (SOBRE ROJO CON LISTÓN DORADO E INICIALES E & A) -->
+  <!-- PORTADA ANIMADA (TARJETA CALADA ROJA CON LISTÓN DORADO, CORAZONES E INICIALES E & A) -->
   <div id="envelopeOverlay" class="envelope-overlay" role="button" tabindex="0" aria-label="Abrir invitación de boda">
     <div class="envelope-stage">
-      <!-- Puerta Izquierda -->
-      <div class="envelope-door left">
-        <div class="door-crease"></div>
+      <!-- Tarjeta interior crema con borde dorado y monograma E & A -->
+      <div class="envelope-inner-card">
+        <div class="inner-gold-border"></div>
+        <div class="inner-card-content">
+          <p class="inner-kicker">Nuestra Boda</p>
+          <span class="monogram-letters">E <span class="monogram-amp">&amp;</span> A</span>
+          <div class="inner-hearts" aria-hidden="true">♡ ♡</div>
+        </div>
       </div>
 
-      <!-- Puerta Derecha con Monograma E & A dorado -->
+      <!-- Puerta Izquierda roja con encaje calado -->
+      <div class="envelope-door left">
+        <svg class="lace-svg left-lace" viewBox="0 0 240 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="laceFiligreeL" width="60" height="80" patternUnits="userSpaceOnUse">
+              <path d="M5 10 C30 5, 45 25, 25 40 C5 55, 35 75, 55 65" fill="none" stroke="#6c101b" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="28" cy="20" r="6" fill="none" stroke="#6c101b" stroke-width="3.5"/>
+              <circle cx="42" cy="54" r="7" fill="none" stroke="#6c101b" stroke-width="3.5"/>
+              <path d="M12 68 Q28 52 46 68" fill="none" stroke="#540b14" stroke-width="3"/>
+            </pattern>
+          </defs>
+          <path d="M0 0 L150 0 C215 90, 225 190, 175 300 C225 410, 215 510, 150 600 L0 600 Z" fill="#68101c"/>
+          <path d="M125 0 C190 90, 200 190, 150 300 C200 410, 190 510, 125 600 L215 600 C240 500, 240 100, 215 0 Z" fill="url(#laceFiligreeL)" opacity="0.92"/>
+          <path d="M148 0 C212 90, 222 190, 172 300 C222 410, 212 510, 148 600" fill="none" stroke="#450710" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <!-- Puerta Derecha roja con encaje calado -->
       <div class="envelope-door right">
-        <div class="door-crease"></div>
-        <div class="envelope-monogram">
-          <span class="monogram-letters">E <span class="monogram-amp">&amp;</span> A</span>
-          <svg class="monogram-branch" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M12 24 C55 34, 120 30, 168 10" stroke="#e5c158" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M48 28 C44 18, 52 12, 58 20 C54 25, 50 27, 48 28 Z" fill="#d4af37"/>
-            <path d="M78 30 C76 19, 85 15, 90 24 C86 28, 81 30, 78 30 Z" fill="#e5c158"/>
-            <path d="M110 26 C110 15, 120 13, 123 22 C118 25, 113 26, 110 26 Z" fill="#d4af37"/>
-            <path d="M64 31 C60 40, 70 42, 74 33 C70 31, 66 31, 64 31 Z" fill="#c59b27"/>
-            <path d="M98 28 C96 38, 106 39, 108 30 C104 28, 100 28, 98 28 Z" fill="#e5c158"/>
-          </svg>
-        </div>
+        <svg class="lace-svg right-lace" viewBox="0 0 240 600" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="laceFiligreeR" width="60" height="80" patternUnits="userSpaceOnUse">
+              <path d="M55 10 C30 5, 15 25, 35 40 C55 55, 25 75, 5 65" fill="none" stroke="#6c101b" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="32" cy="20" r="6" fill="none" stroke="#6c101b" stroke-width="3.5"/>
+              <circle cx="18" cy="54" r="7" fill="none" stroke="#6c101b" stroke-width="3.5"/>
+              <path d="M48 68 Q32 52 14 68" fill="none" stroke="#540b14" stroke-width="3"/>
+            </pattern>
+          </defs>
+          <path d="M240 0 L90 0 C25 90, 15 190, 65 300 C15 410, 25 510, 90 600 L240 600 Z" fill="#68101c"/>
+          <path d="M115 0 C50 90, 40 190, 90 300 C40 410, 50 510, 115 600 L25 600 C0 500, 0 100, 25 0 Z" fill="url(#laceFiligreeR)" opacity="0.92"/>
+          <path d="M92 0 C28 90, 18 190, 68 300 C18 410, 28 510, 92 600" fill="none" stroke="#450710" stroke-width="3"/>
+        </svg>
       </div>
 
       <!-- Listón Dorado Horizontal -->
       <div class="envelope-ribbon"></div>
 
-      <!-- Moño Dorado Central -->
+      <!-- Moño Dorado Central con Dije de Dos Corazones Dorados -->
       <div class="envelope-bow" aria-hidden="true">
-        <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 240 175" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="goldSilk" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#f7e38d"/>
@@ -57,14 +80,17 @@
             </linearGradient>
           </defs>
           <!-- Colas del moño -->
-          <path d="M102 68 L52 128 L76 118 L86 134 L110 74 Z" fill="url(#goldDark)"/>
-          <path d="M118 68 L168 128 L144 118 L134 134 L110 74 Z" fill="url(#goldDark)"/>
+          <path d="M110 66 L54 148 L82 135 L94 156 L118 72 Z" fill="url(#goldDark)"/>
+          <path d="M130 66 L186 148 L158 135 L146 156 L122 72 Z" fill="url(#goldDark)"/>
           <!-- Lazos izquierdo y derecho -->
-          <path d="M105 62 C70 20, 22 30, 28 64 C34 94, 78 86, 105 68 Z" fill="url(#goldSilk)" stroke="#f9ebaa" stroke-width="1.2"/>
-          <path d="M115 62 C150 20, 198 30, 192 64 C186 94, 142 86, 115 68 Z" fill="url(#goldSilk)" stroke="#f9ebaa" stroke-width="1.2"/>
-          <!-- Nudo central con detalle floral dorado -->
-          <circle cx="110" cy="64" r="17" fill="url(#goldSilk)" stroke="#fff1b8" stroke-width="1.5"/>
-          <circle cx="110" cy="64" r="7" fill="#fff6d1"/>
+          <path d="M114 60 C74 16, 22 26, 28 62 C34 94, 84 86, 114 66 Z" fill="url(#goldSilk)" stroke="#f9ebaa" stroke-width="1.2"/>
+          <path d="M126 60 C166 16, 218 26, 212 62 C206 94, 156 86, 126 66 Z" fill="url(#goldSilk)" stroke="#f9ebaa" stroke-width="1.2"/>
+          <!-- Nudo central -->
+          <rect x="108" y="49" width="24" height="28" rx="8" fill="url(#goldSilk)" stroke="#fff1b8" stroke-width="1.3"/>
+          <!-- Dos corazones dorados entrelazados colgando del nudo -->
+          <circle cx="120" cy="80" r="4.5" stroke="#f7e38d" stroke-width="2" fill="none"/>
+          <path d="M110 92 C104 84, 92 86, 92 95 C92 104, 110 116, 110 116 C110 116, 128 104, 128 95 C128 86, 116 84, 110 92 Z" stroke="#f7e38d" stroke-width="3.2" fill="none"/>
+          <path d="M130 92 C124 84, 112 86, 112 95 C112 104, 130 116, 130 116 C130 116, 148 104, 148 95 C148 86, 136 84, 130 92 Z" stroke="#d4af37" stroke-width="3.2" fill="none"/>
         </svg>
       </div>
 
