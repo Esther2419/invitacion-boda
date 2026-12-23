@@ -60,12 +60,12 @@ export default function Countdown() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.7 }}
-      className="py-10 text-center"
+      className="py-6 text-center"
     >
-      <p className="text-xs font-semibold tracking-[0.28em] text-[#C8A24A] uppercase">
+      <p className="text-xs font-semibold tracking-[0.28em] text-[#B89B6A] uppercase">
         {BODA_CONFIG.fecha.mostrarFecha}
       </p>
-      <h2 className="font-script mt-1 text-4xl text-[#5A0F1B] sm:text-5xl">
+      <h2 className="mt-1 text-3xl font-medium tracking-[0.06em] text-[#A65E4E] italic sm:text-4xl">
         Falta muy poco
       </h2>
 
@@ -73,12 +73,12 @@ export default function Countdown() {
         {units.map((unit) => (
           <div
             key={unit.label}
-            className="rounded-xl border border-[#C8A24A]/50 bg-white/75 px-1 py-3 shadow-sm backdrop-blur-xs sm:px-3 sm:py-4"
+            className="rounded-xl border border-[#B89B6A]/45 bg-white/85 px-1 py-3 shadow-xs backdrop-blur-xs sm:px-3 sm:py-4"
           >
-            <span className="block text-2xl font-semibold text-[#5A0F1B] sm:text-4xl">
+            <span className="block text-2xl font-semibold text-[#A65E4E] sm:text-4xl">
               {unit.value}
             </span>
-            <span className="mt-1 block text-[10px] font-medium tracking-[0.16em] text-[#3A0810]/75 uppercase sm:text-xs">
+            <span className="mt-1 block text-[10px] font-medium tracking-[0.16em] text-[#2F2A26]/75 uppercase sm:text-xs">
               {unit.label}
             </span>
           </div>

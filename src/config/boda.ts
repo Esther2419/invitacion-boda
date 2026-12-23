@@ -48,8 +48,8 @@ export interface BodaConfig {
 
 export const BODA_CONFIG: BodaConfig = {
   novios: {
-    novia: "Aurelia",
-    novio: "Edwin",
+    novia: "AURELIA",
+    novio: "EDWIN",
     nombresCompletos: "Aurelia & Edwin",
     iniciales: "E & A",
     hashtag: "#AureliaYEdwin2027",
@@ -62,7 +62,7 @@ export const BODA_CONFIG: BodaConfig = {
     iso: "2027-01-02T13:30:00",
     mostrarFecha: "Sábado 2 de enero de 2027",
     dia: "Sábado",
-    ubicacionCorta: "El Paso, Quillacollo",
+    ubicacionCorta: "El Paso, Quillacollo — Cochabamba",
   },
   musica: {
     habilitada: true,
@@ -80,9 +80,9 @@ export const BODA_CONFIG: BodaConfig = {
     },
     recepcion: {
       titulo: "Recepción",
-      hora: "Después de la ceremonia (15:30 hrs)",
-      lugar: "Hacienda Emma - Salón de Eventos",
-      direccion: "Calle Forrestal, Av. Tercera, zona Amancayas",
+      hora: "Después de la ceremonia",
+      lugar: "Raquet Wally Anghelo",
+      direccion: "Av. Tercera, entre Av. Forestal y Calle Concepción, Cochabamba",
       mapsUrl: "https://maps.app.goo.gl/YNGNnLRLhERXe1q88",
       embedQuery: "-17.3833254,-66.093231",
     },
@@ -92,16 +92,16 @@ export const BODA_CONFIG: BodaConfig = {
     descripcion: "Agradecemos vestir con traje o vestido formal.",
     nota: "Por favor reservar el color blanco o marfil para la novia.",
     paleta: [
-      { nombre: "Borgoña", hex: "#5A0F1B" },
-      { nombre: "Vino Oscuro", hex: "#3A0810" },
-      { nombre: "Dorado", hex: "#C8A24A" },
-      { nombre: "Crema Marfil", hex: "#E8DDD0" },
+      { nombre: "Terracota", hex: "#A65E4E" },
+      { nombre: "Rosa Empolvado", hex: "#D8A3A8" },
+      { nombre: "Verde Olivo", hex: "#5C6B57" },
+      { nombre: "Dorado Suave", hex: "#B89B6A" },
     ],
   },
   qr: {
-    titulo: "Código QR de Ubicación y Detalles",
-    subtitulo: "Escanea para abrir el mapa o compartir este pase digital",
-    imagenSrc: null, // Coloca tu imagen en public/images/qr-boda.png y cámbialo a "/images/qr-boda.png"
+    titulo: "Código QR de Ubicación",
+    subtitulo: "Escanea para abrir la ubicación o compartir esta invitación",
+    imagenSrc: null,
     nota: "Espacio reservado para tu código QR personalizado",
   },
 };

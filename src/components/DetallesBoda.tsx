@@ -18,28 +18,28 @@ function EventCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65 }}
-      className="rounded-2xl border border-[#C8A24A]/50 bg-white/80 p-5 text-center shadow-sm backdrop-blur-xs sm:p-7"
+      className="rounded-2xl border border-[#B89B6A]/45 bg-white/85 p-5 text-center shadow-xs backdrop-blur-xs sm:p-7"
     >
-      <p className="text-xs font-semibold tracking-[0.24em] text-[#C8A24A] uppercase">
+      <p className="text-xs font-semibold tracking-[0.24em] text-[#B89B6A] uppercase">
         {etiqueta}
       </p>
-      <h3 className="font-script mt-1 text-4xl text-[#5A0F1B] sm:text-5xl">
+      <h3 className="mt-1 text-2xl font-semibold tracking-[0.08em] text-[#2F2A26] uppercase sm:text-3xl">
         {evento.titulo}
       </h3>
 
-      <div className="mt-4 flex items-center justify-center gap-2 text-base font-semibold text-[#5A0F1B] sm:text-lg">
-        <Clock className="h-4 w-4 text-[#C8A24A]" />
+      <div className="mt-3 flex items-center justify-center gap-2 text-base font-medium text-[#2F2A26] sm:text-lg">
+        <Clock className="h-4 w-4 text-[#B89B6A]" />
         <span>{evento.hora}</span>
       </div>
 
-      <p className="mt-2 text-lg font-semibold text-[#3A0810] sm:text-xl">
+      <p className="mt-2 text-xl font-semibold text-[#A65E4E] sm:text-2xl">
         {evento.lugar}
       </p>
-      <p className="mt-1 text-sm text-[#3A0810]/75 sm:text-base">
+      <p className="mt-1 text-sm text-[#2F2A26]/80 sm:text-base">
         {evento.direccion}
       </p>
 
-      <div className="mt-4 overflow-hidden rounded-xl border border-[#C8A24A]/40">
+      <div className="mt-4 overflow-hidden rounded-xl border border-[#B89B6A]/40">
         <iframe
           title={`Mapa de ${evento.lugar}`}
           src={`https://maps.google.com/maps?q=${evento.embedQuery}&z=16&output=embed`}
@@ -53,9 +53,9 @@ function EventCard({
         href={evento.mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#5A0F1B] bg-[#5A0F1B] px-6 py-2.5 text-xs font-semibold tracking-[0.16em] text-[#F6EFE6] uppercase transition hover:bg-[#3A0810] sm:w-auto"
+        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#A65E4E] bg-[#A65E4E] px-6 py-2.5 text-xs font-semibold tracking-[0.16em] text-[#FDFBF7] uppercase transition hover:bg-[#8A4A3C] sm:w-auto"
       >
-        <MapPin className="h-4 w-4 text-[#E5C97B]" />
+        <MapPin className="h-4 w-4 text-[#F6EFE6]" />
         <span>Ver Ubicación en Google Maps</span>
       </a>
     </motion.article>
@@ -97,9 +97,9 @@ export default function DetallesBoda() {
         <button
           type="button"
           onClick={handleAddToCalendar}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#C8A24A] bg-white/80 px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#3A0810] uppercase shadow-xs transition hover:bg-[#5A0F1B] hover:text-[#F6EFE6] sm:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#B89B6A] bg-white/85 px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#2F2A26] uppercase shadow-xs transition hover:bg-[#5C6B57] hover:text-[#FDFBF7] sm:w-auto"
         >
-          <CalendarPlus className="h-4 w-4 text-[#C8A24A]" />
+          <CalendarPlus className="h-4 w-4 text-[#B89B6A]" />
           <span>Agendar en Google Calendar</span>
         </button>
       </div>
@@ -110,24 +110,24 @@ export default function DetallesBoda() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.65 }}
-        className="rounded-2xl border border-[#C8A24A]/50 bg-white/80 p-6 text-center shadow-sm backdrop-blur-xs sm:p-8"
+        className="rounded-2xl border border-[#B89B6A]/45 bg-white/85 p-6 text-center shadow-xs backdrop-blur-xs sm:p-8"
       >
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#C8A24A]/50 bg-[#F6EFE6]">
-          <Shirt className="h-5 w-5 text-[#5A0F1B]" />
+        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#B89B6A]/50 bg-[#FDFBF7]">
+          <Shirt className="h-5 w-5 text-[#A65E4E]" />
         </div>
-        <p className="mt-3 text-xs font-semibold tracking-[0.24em] text-[#C8A24A] uppercase">
+        <p className="mt-3 text-xs font-semibold tracking-[0.24em] text-[#B89B6A] uppercase">
           Etiqueta
         </p>
-        <h3 className="font-script mt-1 text-4xl text-[#5A0F1B] sm:text-5xl">
+        <h3 className="mt-1 text-3xl font-medium tracking-[0.06em] text-[#A65E4E] italic sm:text-4xl">
           Código de Vestimenta
         </h3>
-        <p className="mt-2 text-xl font-semibold text-[#3A0810]">
+        <p className="mt-2 text-xl font-semibold text-[#2F2A26]">
           {BODA_CONFIG.vestimenta.tipo}
         </p>
-        <p className="mt-1 text-base text-[#3A0810]/80">
+        <p className="mt-1 text-base text-[#2F2A26]/80">
           {BODA_CONFIG.vestimenta.descripcion}
         </p>
-        <p className="mt-1 text-sm italic text-[#5A0F1B]/85">
+        <p className="mt-1 text-sm italic text-[#A65E4E]">
           {BODA_CONFIG.vestimenta.nota}
         </p>
 
@@ -149,19 +149,19 @@ export default function DetallesBoda() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.65 }}
-        className="rounded-2xl border border-[#C8A24A]/50 bg-white/80 p-6 text-center shadow-sm backdrop-blur-xs sm:p-8"
+        className="rounded-2xl border border-[#B89B6A]/45 bg-white/85 p-6 text-center shadow-xs backdrop-blur-xs sm:p-8"
       >
-        <p className="text-xs font-semibold tracking-[0.24em] text-[#C8A24A] uppercase">
+        <p className="text-xs font-semibold tracking-[0.24em] text-[#B89B6A] uppercase">
           Acceso Rápido
         </p>
-        <h3 className="font-script mt-1 text-4xl text-[#5A0F1B] sm:text-5xl">
+        <h3 className="mt-1 text-3xl font-medium tracking-[0.06em] text-[#A65E4E] italic sm:text-4xl">
           {BODA_CONFIG.qr.titulo}
         </h3>
-        <p className="mt-1 text-sm text-[#3A0810]/80 sm:text-base">
+        <p className="mt-1 text-sm text-[#2F2A26]/80 sm:text-base">
           {BODA_CONFIG.qr.subtitulo}
         </p>
 
-        <div className="mx-auto mt-5 flex h-44 w-44 flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#C8A24A]/70 bg-[#F6EFE6]/80 p-3">
+        <div className="mx-auto mt-5 flex h-44 w-44 flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#B89B6A]/70 bg-[#FDFBF7] p-3">
           {BODA_CONFIG.qr.imagenSrc ? (
             <Image
               src={BODA_CONFIG.qr.imagenSrc}
@@ -172,8 +172,8 @@ export default function DetallesBoda() {
             />
           ) : (
             <>
-              <QrCode className="h-14 w-14 text-[#5A0F1B]/70" />
-              <span className="mt-2 text-xs font-medium text-[#3A0810]/70">
+              <QrCode className="h-14 w-14 text-[#A65E4E]/75" />
+              <span className="mt-2 text-xs font-medium text-[#2F2A26]/70">
                 {BODA_CONFIG.qr.nota}
               </span>
             </>

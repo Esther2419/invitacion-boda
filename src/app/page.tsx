@@ -3,18 +3,73 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Heart, Sparkles } from "lucide-react";
 import { BODA_CONFIG } from "@/config/boda";
 import PortadaSobre from "@/components/PortadaSobre";
 import Countdown from "@/components/Countdown";
 import DetallesBoda from "@/components/DetallesBoda";
 import AudioPlayer from "@/components/AudioPlayer";
+import ParejaAcuarela from "@/components/ParejaAcuarela";
+
+function MariposaDorada({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 90 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className={className}
+    >
+      {/* Trazo punteado decorativo */}
+      <path
+        d="M6 48 C18 28, 36 22, 48 34 C56 42, 68 38, 78 24"
+        stroke="#B89B6A"
+        strokeWidth="1"
+        strokeDasharray="2 3"
+        strokeLinecap="round"
+      />
+      {/* Mariposa dorada */}
+      <g transform="translate(50,12) rotate(12)">
+        <path
+          d="M12 12 C4 2, 0 8, 4 14 C7 18, 11 15, 12 12 Z"
+          stroke="#B89B6A"
+          strokeWidth="1.2"
+          fill="#E5C97B"
+          fillOpacity="0.3"
+        />
+        <path
+          d="M12 12 C20 2, 24 8, 20 14 C17 18, 13 15, 12 12 Z"
+          stroke="#B89B6A"
+          strokeWidth="1.2"
+          fill="#E5C97B"
+          fillOpacity="0.3"
+        />
+        <path
+          d="M12 13 C6 15, 5 22, 9 23 C11 23, 12 18, 12 13 Z"
+          stroke="#B89B6A"
+          strokeWidth="1.1"
+          fill="#E5C97B"
+          fillOpacity="0.25"
+        />
+        <path
+          d="M12 13 C18 15, 19 22, 15 23 C13 23, 12 18, 12 13 Z"
+          stroke="#B89B6A"
+          strokeWidth="1.1"
+          fill="#E5C97B"
+          fillOpacity="0.25"
+        />
+        <line x1="12" y1="8" x2="12" y2="23" stroke="#9A7843" strokeWidth="1.1" />
+      </g>
+    </svg>
+  );
+}
 
 export default function HomePage() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isOpened, setIsOpened] = useState(false);
 
   const handleOpenEnvelope = async () => {
+    setIsOpened(true);
     if (!BODA_CONFIG.musica.habilitada || !audioRef.current) return;
     try {
       await audioRef.current.play();
@@ -47,92 +102,121 @@ export default function HomePage() {
       <AudioPlayer isPlaying={isPlaying} onToggle={handleToggleMusic} />
 
       <main className="paper-texture min-h-dvh px-3 py-6 sm:px-6 sm:py-10">
-        {/* Tarjeta interior crema con marco fino dorado y esquinas florales */}
-        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#C8A24A]/65 bg-[#F6EFE6] px-4 py-12 shadow-[0_20px_60px_rgba(58,8,16,0.14)] sm:px-10 sm:py-16">
-          {/* Marco rectangular fino dorado con margen interior */}
-          <div className="pointer-events-none absolute inset-3 rounded-xl border border-[#C8A24A]/80 sm:inset-5" />
-          <div className="pointer-events-none absolute inset-4 rounded-lg border border-[#C8A24A]/35 sm:inset-6" />
+        {/* Tarjeta inspirada fielmente en la invitación física */}
+        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#B89B6A]/45 bg-[#FDFBF7] px-4 py-10 shadow-[0_20px_60px_rgba(47,42,38,0.1)] sm:px-10 sm:py-14">
+          {/* Marco geométrico dorado diagonal */}
+          <svg
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+            viewBox="0 0 800 1200"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <line x1="170" y1="68" x2="720" y2="14" stroke="#B89B6A" strokeWidth="1.4" opacity="0.8" />
+            <line x1="560" y1="10" x2="785" y2="210" stroke="#B89B6A" strokeWidth="1.4" opacity="0.8" />
+            <line x1="775" y1="145" x2="695" y2="1150" stroke="#B89B6A" strokeWidth="1.4" opacity="0.8" />
+            <line x1="720" y1="1120" x2="155" y2="1185" stroke="#B89B6A" strokeWidth="1.4" opacity="0.8" />
+            <line x1="185" y1="1180" x2="65" y2="920" stroke="#B89B6A" strokeWidth="1.4" opacity="0.7" />
+            <line x1="85" y1="980" x2="95" y2="260" stroke="#B89B6A" strokeWidth="1.2" opacity="0.55" />
+            <line x1="740" y1="170" x2="670" y2="1145" stroke="#B89B6A" strokeWidth="0.9" opacity="0.45" />
+          </svg>
 
-          {/* Arreglo floral esquina superior derecha */}
-          <div className="pointer-events-none absolute -top-3 -right-3 z-0 w-36 opacity-85 sm:w-52">
+          {/* Arreglo floral acuarela izquierdo de la invitación física */}
+          <div className="pointer-events-none absolute top-16 -left-8 z-0 w-40 opacity-85 sm:top-10 sm:-left-6 sm:w-64 md:w-72">
             <Image
-              src="/images/flores-boda.jpg"
-              alt="Arreglo floral borgoña y crema"
-              width={240}
-              height={240}
+              src="/images/flores-izquierda.jpg"
+              alt="Arreglo floral de boda"
+              width={320}
+              height={680}
               priority
-              className="h-auto w-full scale-x-[-1] object-contain mix-blend-multiply"
+              className="h-auto w-full object-contain mix-blend-multiply"
             />
           </div>
 
-          {/* Arreglo floral esquina inferior izquierda */}
-          <div className="pointer-events-none absolute -bottom-3 -left-3 z-0 w-36 opacity-85 sm:w-52">
-            <Image
-              src="/images/flores-boda.jpg"
-              alt="Arreglo floral borgoña y crema"
-              width={240}
-              height={240}
-              className="h-auto w-full scale-y-[-1] object-contain mix-blend-multiply"
-            />
-          </div>
+          {/* Mariposas doradas decorativas */}
+          <MariposaDorada className="pointer-events-none absolute top-5 left-28 z-0 hidden w-24 opacity-85 sm:block" />
+          <MariposaDorada className="pointer-events-none absolute right-6 bottom-5 z-0 w-24 opacity-80 sm:w-28" />
 
           {/* Contenido principal */}
           <div className="relative z-10 space-y-10">
-            {/* Encabezado elegante */}
+            {/* Encabezado idéntico a la tarjeta física */}
             <motion.header
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="pt-4 text-center"
+              className="mx-auto max-w-xl rounded-2xl bg-[#FDFBF7]/80 px-4 pt-6 pb-4 text-center backdrop-blur-[2px] sm:bg-transparent sm:pl-24 sm:backdrop-blur-none md:pl-28"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#C8A24A]/60 bg-white/70 px-4 py-1 text-xs font-semibold tracking-[0.25em] text-[#5A0F1B] uppercase">
-                <Sparkles className="h-3.5 w-3.5 text-[#C8A24A]" />
-                <span>¡Nos Casamos!</span>
-              </div>
-
-              <p className="mt-5 text-lg italic text-[#3A0810]/85 sm:text-xl">
-                &ldquo;{BODA_CONFIG.novios.fraseBienvenida}&rdquo;
-              </p>
-
-              {/* Dos corazones dorados */}
-              <div className="my-4 flex items-center justify-center gap-1 text-[#C8A24A]">
-                <Heart className="h-5 w-5 fill-[#E5C97B]/50 stroke-[#C8A24A]" />
-                <Heart className="-ml-2 h-5 w-5 fill-[#E5C97B]/50 stroke-[#C8A24A]" />
-              </div>
-
-              <h1 className="font-script text-6xl leading-tight text-[#5A0F1B] sm:text-8xl">
-                {BODA_CONFIG.novios.novia}
-                <span className="mx-3 text-4xl text-[#C8A24A] sm:text-6xl">
-                  &amp;
-                </span>
-                {BODA_CONFIG.novios.novio}
-              </h1>
-
-              <div className="mx-auto my-5 h-px w-40 bg-gradient-to-r from-transparent via-[#C8A24A] to-transparent" />
-
-              <p className="text-base font-medium tracking-[0.2em] text-[#3A0810] uppercase sm:text-lg">
+              <p className="text-lg font-medium text-[#A65E4E] sm:text-2xl">
                 {BODA_CONFIG.fecha.mostrarFecha}
               </p>
-              <p className="mt-1 text-sm text-[#5A0F1B]/85 sm:text-base">
-                {BODA_CONFIG.fecha.ubicacionCorta}
+
+              <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-[#2F2A26] sm:text-xl">
+                {BODA_CONFIG.novios.fraseBienvenida}
+              </p>
+
+              {/* Ilustración en acuarela de los novios acercándose */}
+              <ParejaAcuarela iniciar={isOpened} />
+
+              {/* Anillos entrelazados dorados */}
+              <div className="my-5 flex justify-center" aria-hidden="true">
+                <svg
+                  width="76"
+                  height="38"
+                  viewBox="0 0 76 38"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <circle
+                    cx="27"
+                    cy="19"
+                    r="14.5"
+                    stroke="#C8A24A"
+                    strokeWidth="2.4"
+                  />
+                  <circle
+                    cx="49"
+                    cy="19"
+                    r="14.5"
+                    stroke="#C8A24A"
+                    strokeWidth="2.4"
+                  />
+                </svg>
+              </div>
+
+              {/* Nombres en serif cursiva mayúscula terracota */}
+              <div className="relative inline-block">
+                <MariposaDorada className="pointer-events-none absolute top-1/2 -left-16 hidden w-20 -translate-y-1/2 opacity-80 sm:block" />
+                <h1 className="flex flex-col items-center font-serif-elegant text-4xl font-medium tracking-[0.14em] text-[#A65E4E] italic sm:text-6xl">
+                  <span>{BODA_CONFIG.novios.novia}</span>
+                  <span className="my-1 text-xl font-normal not-italic text-[#A65E4E] sm:text-2xl">
+                    Y
+                  </span>
+                  <span>{BODA_CONFIG.novios.novio}</span>
+                </h1>
+              </div>
+
+              {/* Línea divisoria dorada */}
+              <div className="mx-auto my-6 h-px w-52 bg-[#B89B6A]/75" />
+
+              <p className="mx-auto max-w-md text-base italic text-[#2F2A26]/85 sm:text-lg">
+                {BODA_CONFIG.novios.notaCierre}
               </p>
             </motion.header>
 
             {/* Contador Regresivo */}
             <Countdown />
 
-            {/* Detalles del Evento (Ceremonia, Hacienda Emma, Vestimenta, QR) */}
+            {/* Detalles del Evento (Ceremonia, Recepción, Vestimenta, QR) */}
             <DetallesBoda />
 
             {/* Pie de tarjeta */}
-            <footer className="border-t border-[#C8A24A]/40 pt-8 text-center">
-              <p className="font-script text-4xl text-[#5A0F1B] sm:text-5xl">
+            <footer className="border-t border-[#B89B6A]/40 pt-8 text-center">
+              <p className="text-3xl font-medium tracking-[0.12em] text-[#A65E4E] italic sm:text-4xl">
                 {BODA_CONFIG.novios.nombresCompletos}
               </p>
-              <p className="mt-1 text-xs font-semibold tracking-[0.24em] text-[#C8A24A] uppercase">
+              <p className="mt-1 text-xs font-semibold tracking-[0.24em] text-[#B89B6A] uppercase">
                 {BODA_CONFIG.novios.hashtag}
               </p>
-              <p className="mx-auto mt-3 max-w-md text-sm italic text-[#3A0810]/80 sm:text-base">
+              <p className="mx-auto mt-3 max-w-md text-sm text-[#2F2A26]/80 sm:text-base">
                 {BODA_CONFIG.novios.notaCierre}
               </p>
             </footer>
