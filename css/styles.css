@@ -32,6 +32,187 @@ body {
   font-weight: 300;
 }
 
+body.envelope-locked {
+  overflow: hidden;
+}
+
+/* Portada Animada (Sobre Rojo con Listón Dorado e Iniciales E & A) */
+.envelope-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.envelope-overlay.opened {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.envelope-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.envelope-door {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(145deg, #8e1d28 0%, #6f121b 55%, #4f0a11 100%);
+  transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1) 0.22s;
+  overflow: hidden;
+}
+
+.envelope-door.left {
+  border-right: 1px solid rgba(255, 224, 150, 0.22);
+  box-shadow: inset -12px 0 30px rgba(0, 0, 0, 0.28);
+}
+
+.envelope-door.right {
+  border-left: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: inset 12px 0 30px rgba(0, 0, 0, 0.28);
+}
+
+/* Pliegues diagonales del sobre como en la referencia */
+.envelope-door.left .door-crease {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom right, transparent 49.5%, rgba(0, 0, 0, 0.22) 50%, rgba(255, 215, 140, 0.08) 50.4%, transparent 51%),
+    linear-gradient(to top right, transparent 49.5%, rgba(0, 0, 0, 0.22) 50%, rgba(255, 215, 140, 0.08) 50.4%, transparent 51%);
+  pointer-events: none;
+}
+
+.envelope-door.right .door-crease {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom left, transparent 49.5%, rgba(0, 0, 0, 0.22) 50%, rgba(255, 215, 140, 0.08) 50.4%, transparent 51%),
+    linear-gradient(to top left, transparent 49.5%, rgba(0, 0, 0, 0.22) 50%, rgba(255, 215, 140, 0.08) 50.4%, transparent 51%);
+  pointer-events: none;
+}
+
+/* Monograma dorado E & A en la parte superior derecha */
+.envelope-monogram {
+  position: absolute;
+  top: 10%;
+  left: 8%;
+  right: 8%;
+  text-align: center;
+  z-index: 2;
+}
+
+.monogram-letters {
+  display: inline-block;
+  font-family: 'Great Vibes', var(--font-serif);
+  font-size: clamp(3rem, 8.5vw, 5.6rem);
+  line-height: 1.05;
+  color: #f3d778;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 1px rgba(255, 240, 180, 0.6);
+  letter-spacing: 0.04em;
+}
+
+.monogram-amp {
+  font-size: 0.72em;
+  vertical-align: middle;
+}
+
+.monogram-branch {
+  display: block;
+  width: clamp(110px, 24vw, 180px);
+  margin: 0.15rem auto 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* Listón dorado satinado horizontal */
+.envelope-ribbon {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: clamp(38px, 6.5vh, 56px);
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #b88b1e 0%, #f6e088 26%, #d4af37 52%, #f1d372 78%, #9a7010 100%);
+  border-top: 1.5px solid #fff2b2;
+  border-bottom: 1.5px solid #8a6209;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  z-index: 3;
+  transition: opacity 0.4s ease, transform 0.45s ease;
+}
+
+/* Moño dorado central */
+.envelope-bow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(160px, 34vw, 235px);
+  transform: translate(-50%, -44%);
+  z-index: 4;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+  animation: bowPulse 2.4s ease-in-out infinite;
+  transition: opacity 0.4s ease, transform 0.45s ease;
+}
+
+.envelope-bow svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes bowPulse {
+  0%, 100% { transform: translate(-50%, -44%) scale(1); }
+  50% { transform: translate(-50%, -44%) scale(1.04); }
+}
+
+.envelope-prompt {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  white-space: nowrap;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(35, 6, 10, 0.65);
+  border: 1px solid rgba(243, 215, 120, 0.65);
+  color: #f8e59b;
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.35s ease;
+}
+
+/* Estado de apertura */
+.envelope-overlay.opening .envelope-ribbon {
+  opacity: 0;
+  transform: translateY(-50%) scaleY(0.6);
+}
+
+.envelope-overlay.opening .envelope-bow {
+  opacity: 0;
+  transform: translate(-50%, -44%) scale(0.75);
+  animation: none;
+}
+
+.envelope-overlay.opening .envelope-prompt {
+  opacity: 0;
+}
+
+.envelope-overlay.opening .envelope-door.left {
+  transform: translateX(-103%);
+}
+
+.envelope-overlay.opening .envelope-door.right {
+  transform: translateX(103%);
+}
+
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
   font-weight: 500;

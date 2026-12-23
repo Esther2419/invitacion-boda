@@ -9,11 +9,71 @@
   <!-- Google Fonts: Tipografía editorial y caligráfica similar a la invitación física -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body class="envelope-locked">
+
+  <!-- PORTADA ANIMADA (SOBRE ROJO CON LISTÓN DORADO E INICIALES E & A) -->
+  <div id="envelopeOverlay" class="envelope-overlay" role="button" tabindex="0" aria-label="Abrir invitación de boda">
+    <div class="envelope-stage">
+      <!-- Puerta Izquierda -->
+      <div class="envelope-door left">
+        <div class="door-crease"></div>
+      </div>
+
+      <!-- Puerta Derecha con Monograma E & A dorado -->
+      <div class="envelope-door right">
+        <div class="door-crease"></div>
+        <div class="envelope-monogram">
+          <span class="monogram-letters">E <span class="monogram-amp">&amp;</span> A</span>
+          <svg class="monogram-branch" viewBox="0 0 180 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 24 C55 34, 120 30, 168 10" stroke="#e5c158" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M48 28 C44 18, 52 12, 58 20 C54 25, 50 27, 48 28 Z" fill="#d4af37"/>
+            <path d="M78 30 C76 19, 85 15, 90 24 C86 28, 81 30, 78 30 Z" fill="#e5c158"/>
+            <path d="M110 26 C110 15, 120 13, 123 22 C118 25, 113 26, 110 26 Z" fill="#d4af37"/>
+            <path d="M64 31 C60 40, 70 42, 74 33 C70 31, 66 31, 64 31 Z" fill="#c59b27"/>
+            <path d="M98 28 C96 38, 106 39, 108 30 C104 28, 100 28, 98 28 Z" fill="#e5c158"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Listón Dorado Horizontal -->
+      <div class="envelope-ribbon"></div>
+
+      <!-- Moño Dorado Central -->
+      <div class="envelope-bow" aria-hidden="true">
+        <svg viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldSilk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f7e38d"/>
+              <stop offset="45%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#9e7614"/>
+            </linearGradient>
+            <linearGradient id="goldDark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c59b27"/>
+              <stop offset="100%" stop-color="#7c5a0b"/>
+            </linearGradient>
+          </defs>
+          <!-- Colas del moño -->
+          <path d="M102 68 L52 128 L76 118 L86 134 L110 74 Z" fill="url(#goldDark)"/>
+          <path d="M118 68 L168 128 L144 118 L134 134 L110 74 Z" fill="url(#goldDark)"/>
+          <!-- Lazos izquierdo y derecho -->
+          <path d="M105 62 C70 20, 22 30, 28 64 C34 94, 78 86, 105 68 Z" fill="url(#goldSilk)" stroke="#f9ebaa" stroke-width="1.2"/>
+          <path d="M115 62 C150 20, 198 30, 192 64 C186 94, 142 86, 115 68 Z" fill="url(#goldSilk)" stroke="#f9ebaa" stroke-width="1.2"/>
+          <!-- Nudo central con detalle floral dorado -->
+          <circle cx="110" cy="64" r="17" fill="url(#goldSilk)" stroke="#fff1b8" stroke-width="1.5"/>
+          <circle cx="110" cy="64" r="7" fill="#fff6d1"/>
+        </svg>
+      </div>
+
+      <!-- Indicación para abrir -->
+      <div class="envelope-prompt">
+        <span>Toca para abrir nuestra invitación</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Botón flotante de música -->
   <button id="musicToggle" class="music-btn" aria-label="Reproducir o pausar música" title="Música">

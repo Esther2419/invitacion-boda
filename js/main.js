@@ -2,6 +2,34 @@
  * Lógica general: inyectar configuración, menú móvil, música, copiar CLABE, calendario y animaciones
  */
 (function initMain() {
+  // 0. Portada animada (sobre rojo con listón dorado)
+  const envelopeOverlay = document.getElementById("envelopeOverlay");
+  if (envelopeOverlay) {
+    let isOpening = false;
+    const openEnvelope = () => {
+      if (isOpening) return;
+      isOpening = true;
+      envelopeOverlay.classList.add("opening");
+      document.body.classList.remove("envelope-locked");
+
+      setTimeout(() => {
+        envelopeOverlay.classList.add("opened");
+      }, 1150);
+
+      setTimeout(() => {
+        envelopeOverlay.classList.add("hidden");
+      }, 1600);
+    };
+
+    envelopeOverlay.addEventListener("click", openEnvelope);
+    envelopeOverlay.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+  }
+
   // 1. Inyectar valores de WEDDING_CONFIG en elementos con [data-config]
   function getNestedValue(obj, path) {
     return path.split(".").reduce((acc, key) => (acc ? acc[key] : undefined), obj);
