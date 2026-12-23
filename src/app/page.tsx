@@ -120,15 +120,15 @@ export default function HomePage() {
             <line x1="740" y1="170" x2="670" y2="1145" stroke="#B89B6A" strokeWidth="0.9" opacity="0.45" />
           </svg>
 
-          {/* Arreglo floral acuarela izquierdo por encima */}
-          <div className="pointer-events-none absolute top-12 -left-8 z-20 w-36 sm:top-10 sm:-left-6 sm:w-64 md:w-72">
+          {/* Arreglo floral acuarela izquierdo con fondo transparente por encima */}
+          <div className="pointer-events-none absolute top-10 -left-7 z-20 w-36 sm:top-8 sm:-left-6 sm:w-64 md:w-72">
             <Image
-              src="/images/flores-izquierda.jpg"
+              src="/images/flores-izquierda.png"
               alt="Arreglo floral de boda"
               width={320}
               height={680}
               priority
-              className="h-auto w-full object-contain mix-blend-multiply"
+              className="h-auto w-full object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.28)]"
             />
           </div>
 
@@ -143,7 +143,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="relative ml-8 mr-0 max-w-2xl overflow-hidden rounded-2xl border border-[#C8A24A]/70 bg-[#23090E] px-4 py-9 text-center shadow-[0_14px_40px_rgba(35,9,14,0.28)] sm:ml-auto sm:px-10 sm:py-11"
+              className="relative mx-auto max-w-2xl overflow-hidden rounded-2xl border border-[#C8A24A]/70 bg-[#23090E] py-9 pr-4 pl-20 text-center shadow-[0_14px_40px_rgba(35,9,14,0.28)] sm:ml-auto sm:mr-0 sm:py-11 sm:pr-10 sm:pl-28"
             >
               {BODA_CONFIG.videoPareja && (
                 <div className="pointer-events-none absolute inset-0 z-0">
