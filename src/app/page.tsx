@@ -101,24 +101,9 @@ export default function HomePage() {
       <PortadaSobre onOpen={handleOpenEnvelope} />
       <AudioPlayer isPlaying={isPlaying} onToggle={handleToggleMusic} />
 
-      <main className="relative min-h-dvh px-3 py-6 sm:px-6 sm:py-10">
-        {/* Video de fondo detrás de toda la invitación */}
-        {BODA_CONFIG.videoPareja && (
-          <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-            <video
-              src={BODA_CONFIG.videoPareja}
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-[#FDFBF7]/72" />
-          </div>
-        )}
-
+      <main className="paper-texture min-h-dvh px-3 py-6 sm:px-6 sm:py-10">
         {/* Tarjeta inspirada fielmente en la invitación física */}
-        <div className="relative z-10 mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#B89B6A]/55 bg-[#FDFBF7]/86 px-4 py-10 shadow-[0_20px_60px_rgba(47,42,38,0.12)] backdrop-blur-[2px] sm:px-10 sm:py-14">
+        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#B89B6A]/45 bg-[#FDFBF7] px-4 py-10 shadow-[0_20px_60px_rgba(47,42,38,0.1)] sm:px-10 sm:py-14">
           {/* Marco geométrico dorado diagonal */}
           <svg
             className="pointer-events-none absolute inset-0 z-0 h-full w-full"
@@ -153,20 +138,35 @@ export default function HomePage() {
 
           {/* Contenido principal */}
           <div className="relative z-10 space-y-10">
-            {/* Encabezado idéntico a la tarjeta física */}
+            {/* Primera sección con video de fondo sutil y elegante */}
             <motion.header
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="mx-auto max-w-xl rounded-2xl bg-[#FDFBF7]/80 px-4 pt-6 pb-4 text-center backdrop-blur-[2px] sm:bg-transparent sm:pl-24 sm:backdrop-blur-none md:pl-28"
+              className="relative mx-auto max-w-2xl overflow-hidden rounded-2xl border border-[#B89B6A]/35 px-4 py-8 text-center sm:px-10 sm:py-10"
             >
-              <p className="text-lg font-medium text-[#A65E4E] sm:text-2xl">
-                {BODA_CONFIG.fecha.mostrarFecha}
-              </p>
+              {BODA_CONFIG.videoPareja && (
+                <div className="pointer-events-none absolute inset-0 z-0">
+                  <video
+                    src={BODA_CONFIG.videoPareja}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-[#FDFBF7]/45" />
+                </div>
+              )}
 
-              <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-[#2F2A26] sm:text-xl">
-                {BODA_CONFIG.novios.fraseBienvenida}
-              </p>
+              <div className="relative z-10 sm:pl-16 md:pl-20">
+                <p className="text-lg font-semibold text-[#A65E4E] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)] sm:text-2xl">
+                  {BODA_CONFIG.fecha.mostrarFecha}
+                </p>
+
+                <p className="mx-auto mt-3 max-w-md text-base font-medium leading-relaxed text-[#2F2A26] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)] sm:text-xl">
+                  {BODA_CONFIG.novios.fraseBienvenida}
+                </p>
 
               {/* Anillos entrelazados dorados */}
               <div className="my-5 flex justify-center" aria-hidden="true">
@@ -209,9 +209,10 @@ export default function HomePage() {
               {/* Línea divisoria dorada */}
               <div className="mx-auto my-6 h-px w-52 bg-[#B89B6A]/75" />
 
-              <p className="mx-auto max-w-md text-base italic text-[#2F2A26]/85 sm:text-lg">
+              <p className="mx-auto max-w-md text-base font-medium italic text-[#2F2A26] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)] sm:text-lg">
                 {BODA_CONFIG.novios.notaCierre}
               </p>
+              </div>
             </motion.header>
 
             {/* Contador Regresivo */}
