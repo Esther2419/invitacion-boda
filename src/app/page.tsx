@@ -120,15 +120,45 @@ export default function HomePage() {
             <line x1="740" y1="170" x2="670" y2="1145" stroke="#B89B6A" strokeWidth="0.9" opacity="0.45" />
           </svg>
 
-          {/* Arreglo floral acuarela izquierdo con fondo transparente por encima */}
+          {/* Flores alrededor de la tarjeta (izquierda, derecha y esquinas inferiores) */}
           <div className="pointer-events-none absolute top-10 -left-7 z-20 w-36 sm:top-8 sm:-left-6 sm:w-64 md:w-72">
             <Image
               src="/images/flores-izquierda.png"
-              alt="Arreglo floral de boda"
+              alt="Arreglo floral izquierdo"
               width={320}
               height={680}
               priority
               className="h-auto w-full object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.28)]"
+            />
+          </div>
+
+          <div className="pointer-events-none absolute -top-6 -right-8 z-20 w-32 opacity-90 sm:-top-8 sm:-right-8 sm:w-52">
+            <Image
+              src="/images/flores-izquierda.png"
+              alt="Arreglo floral superior derecho"
+              width={320}
+              height={680}
+              className="h-auto w-full scale-x-[-1] rotate-12 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.2)]"
+            />
+          </div>
+
+          <div className="pointer-events-none absolute bottom-10 -left-8 z-20 w-32 opacity-85 sm:bottom-8 sm:-left-6 sm:w-52">
+            <Image
+              src="/images/flores-izquierda.png"
+              alt="Arreglo floral inferior izquierdo"
+              width={320}
+              height={680}
+              className="h-auto w-full scale-y-[-1] object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+            />
+          </div>
+
+          <div className="pointer-events-none absolute bottom-6 -right-8 z-20 w-32 opacity-85 sm:bottom-6 sm:-right-6 sm:w-52">
+            <Image
+              src="/images/flores-izquierda.png"
+              alt="Arreglo floral inferior derecho"
+              width={320}
+              height={680}
+              className="h-auto w-full rotate-180 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
             />
           </div>
 
@@ -155,8 +185,9 @@ export default function HomePage() {
                     playsInline
                     className="h-full w-full object-cover opacity-90"
                   />
-                  {/* Velo oscuro borgoña sutil para integrar el video y dar máximo contraste al texto */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#2A0A12]/55 via-[#1C070C]/40 to-[#2A0A12]/65" />
+                  {/* Velo oscuro borgoña + capa adicional traslúcida sobre el video */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#2A0A12]/65 via-[#1C070C]/55 to-[#2A0A12]/72" />
+                  <div className="absolute inset-0 bg-[#23090E]/35 backdrop-blur-[1.5px]" />
                 </div>
               )}
 
