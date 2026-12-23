@@ -2,13 +2,40 @@
  * Lógica general: inyectar configuración, menú móvil, música, copiar CLABE, calendario y animaciones
  */
 (function initMain() {
-  // 0. Portada animada (sobre rojo con listón dorado)
+  // 0. Portada animada (sobre rojo con listón dorado) y música automática
+  const musicBtn = document.getElementById("musicToggle");
+  const bgMusic = document.getElementById("bgMusic");
+  let userPausedMusic = false;
+
+  async function startBackgroundMusic() {
+    if (!WEDDING_CONFIG.music.enabled || !bgMusic || userPausedMusic || !bgMusic.paused) return;
+    try {
+      await bgMusic.play();
+      if (musicBtn) {
+        musicBtn.classList.add("playing");
+        musicBtn.querySelector(".music-label").textContent = "Pausar";
+      }
+    } catch {
+      // Los navegadores bloquean el autoplay con sonido hasta que el usuario toca la pantalla
+    }
+  }
+
+  if (musicBtn && bgMusic) {
+    if (!WEDDING_CONFIG.music.enabled) {
+      musicBtn.classList.add("hidden");
+    } else {
+      bgMusic.src = WEDDING_CONFIG.music.src;
+      startBackgroundMusic();
+    }
+  }
+
   const envelopeOverlay = document.getElementById("envelopeOverlay");
   if (envelopeOverlay) {
     let isOpening = false;
     const openEnvelope = () => {
       if (isOpening) return;
       isOpening = true;
+      startBackgroundMusic();
       envelopeOverlay.classList.add("opening");
       document.body.classList.remove("envelope-locked");
 
@@ -74,30 +101,25 @@
     });
   }
 
-  // 3. Música de fondo
-  const musicBtn = document.getElementById("musicToggle");
-  const bgMusic = document.getElementById("bgMusic");
-  if (musicBtn && bgMusic) {
-    if (!WEDDING_CONFIG.music.enabled) {
-      musicBtn.classList.add("hidden");
-    } else {
-      bgMusic.src = WEDDING_CONFIG.music.src;
-      musicBtn.addEventListener("click", async () => {
-        if (bgMusic.paused) {
-          try {
-            await bgMusic.play();
-            musicBtn.classList.add("playing");
-            musicBtn.querySelector(".music-label").textContent = "Pausar";
-          } catch {
-            alert("Agrega un archivo de audio en " + WEDDING_CONFIG.music.src + " para reproducir música.");
-          }
-        } else {
-          bgMusic.pause();
-          musicBtn.classList.remove("playing");
-          musicBtn.querySelector(".music-label").textContent = "Música";
+  // 3. Control manual de música de fondo
+  if (musicBtn && bgMusic && WEDDING_CONFIG.music.enabled) {
+    musicBtn.addEventListener("click", async () => {
+      if (bgMusic.paused) {
+        userPausedMusic = false;
+        try {
+          await bgMusic.play();
+          musicBtn.classList.add("playing");
+          musicBtn.querySelector(".music-label").textContent = "Pausar";
+        } catch {
+          alert("Agrega un archivo de audio en " + WEDDING_CONFIG.music.src + " para reproducir música.");
         }
-      });
-    }
+      } else {
+        userPausedMusic = true;
+        bgMusic.pause();
+        musicBtn.classList.remove("playing");
+        musicBtn.querySelector(".music-label").textContent = "Música";
+      }
+    });
   }
 
   // 4. Copiar CLABE
