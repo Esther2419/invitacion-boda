@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación de Boda — Aurelia & Edwin</title>
+  <meta name="description" content="Sábado 2 de enero de 2027 — Aurelia y Edwin. Confirma tu asistencia aquí." />
+
+  <!-- Google Fonts: Tipografía editorial y caligráfica similar a la invitación física -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Botón flotante de música -->
+  <button id="musicToggle" class="music-btn" aria-label="Reproducir o pausar música" title="Música">
+    <span class="music-icon">♪</span>
+    <span class="music-label">Música</span>
+  </button>
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <!-- Navegación rápida -->
+  <nav class="navbar" id="navbar">
+    <a href="#inicio" class="nav-brand" data-config="couple.fullNames">Aurelia &amp; Edwin</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#cuenta-regresiva">Fecha</a></li>
+      <li><a href="#evento">Ubicación</a></li>
+      <li><a href="#itinerario">Itinerario</a></li>
+      <li><a href="#vestimenta">Vestimenta</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1. PORTADA (HERO) inspirada en la invitación física -->
+  <header id="inicio" class="hero">
+    <!-- Marco geométrico dorado diagonal como la invitación física -->
+    <div class="hero-card-wrapper">
+      <svg class="hero-geo-svg" viewBox="0 0 600 820" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="120" y1="60" x2="540" y2="12" stroke="#b89b6a" stroke-width="1.6" />
+        <line x1="430" y1="10" x2="585" y2="165" stroke="#b89b6a" stroke-width="1.6" />
+        <line x1="580" y1="115" x2="515" y2="790" stroke="#b89b6a" stroke-width="1.6" />
+        <line x1="540" y1="760" x2="115" y2="810" stroke="#b89b6a" stroke-width="1.6" />
+        <line x1="140" y1="805" x2="45" y2="620" stroke="#b89b6a" stroke-width="1.6" />
+        <line x1="65" y1="680" x2="75" y2="195" stroke="#b89b6a" stroke-width="1.4" />
+        <line x1="548" y1="130" x2="495" y2="785" stroke="#b89b6a" stroke-width="1.1" opacity="0.7" />
+        <line x1="135" y1="72" x2="565" y2="25" stroke="#b89b6a" stroke-width="1.1" opacity="0.7" />
+      </svg>
+
+      <!-- Arreglo floral acuarela izquierdo -->
+      <img src="assets/images/flores-izquierda.jpg" alt="" class="hero-floral-left" aria-hidden="true" />
+
+      <div class="hero-content fade-in">
+      <p class="hero-date" data-config="date.displayDate">Sábado 2 de enero de 2027</p>
+      <p class="hero-quote" data-config="couple.welcomeQuote">
+        Lo que está destinado a ti, tarde o temprano llega a tu vida.
+      </p>
+
+      <!-- Anillos entrelazados dorados -->
+      <div class="hero-rings" aria-hidden="true">
+        <svg width="74" height="38" viewBox="0 0 74 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="26" cy="19" r="15" stroke="#b89b6a" stroke-width="2.2"/>
+          <circle cx="48" cy="19" r="15" stroke="#b89b6a" stroke-width="2.2"/>
+        </svg>
+      </div>
+
+      <h1 class="hero-title">
+        <span data-config="couple.partner1">AURELIA</span>
+        <span class="hero-amp">Y</span>
+        <span data-config="couple.partner2">EDWIN</span>
+      </h1>
+
+      <div class="hero-divider"><span></span></div>
+
+      <p class="hero-closing" data-config="couple.closingNote">
+        Nuestra mayor alegría será compartir este momento especial con ustedes.
+      </p>
+
+      <a href="#evento" class="btn btn-primary">Ver Ubicación y Detalles</a>
+      </div>
+    </div>
+    <a href="#cuenta-regresiva" class="scroll-down" aria-label="Bajar">↓</a>
+  </header>
+
+  <!-- 2. CUENTA REGRESIVA -->
+  <section id="cuenta-regresiva" class="section section-cream">
+    <div class="container text-center reveal">
+      <p class="section-subtitle">Sábado 2 de enero de 2027</p>
+      <h2 class="section-title">Falta muy poco</h2>
+      <div class="countdown-grid" id="countdown">
+        <div class="countdown-box">
+          <span id="days" class="countdown-number">00</span>
+          <span class="countdown-label">Días</span>
+        </div>
+        <div class="countdown-box">
+          <span id="hours" class="countdown-number">00</span>
+          <span class="countdown-label">Horas</span>
+        </div>
+        <div class="countdown-box">
+          <span id="minutes" class="countdown-number">00</span>
+          <span class="countdown-label">Minutos</span>
+        </div>
+        <div class="countdown-box">
+          <span id="seconds" class="countdown-number">00</span>
+          <span class="countdown-label">Segundos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CUÁNDO Y DÓNDE -->
+  <section id="evento" class="section">
+    <div class="container reveal">
+      <div class="text-center">
+        <p class="section-subtitle">Acompáñanos</p>
+        <h2 class="section-title">Cuándo y Dónde</h2>
+      </div>
+
+      <div class="cards-grid two-cols">
+        <!-- Ceremonia -->
+        <article class="card event-card">
+          <div class="card-icon">⛪</div>
+          <h3 data-config="events.ceremony.title">Ceremonia Religiosa</h3>
+          <p class="event-time" data-config="events.ceremony.time">13:30 hrs</p>
+          <p class="event-place" data-config="events.ceremony.place">Parroquia Santiago Apóstol de El Paso</p>
+          <p class="event-address" data-config="events.ceremony.address">Plaza 27 de Mayo, lado norte — El Paso, Quillacollo</p>
+          <a id="ceremonyMapBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">Ver en Google Maps</a>
+        </article>
+
+        <!-- Recepción -->
+        <article class="card event-card">
+          <div class="card-icon">🥂</div>
+          <h3 data-config="events.reception.title">Recepción</h3>
+          <p class="event-time" data-config="events.reception.time">Después de la ceremonia</p>
+          <p class="event-place" data-config="events.reception.place">Raquet Wally Anghelo</p>
+          <p class="event-address" data-config="events.reception.address">Calle Forrestal, Av. Tercera, zona Amancayas</p>
+          <a id="receptionMapBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline">Ver en Google Maps</a>
+        </article>
+      </div>
+
+      <div class="text-center mt-2">
+        <button id="addToCalendarBtn" class="btn btn-secondary">📅 Agregar recordatorio a Google Calendar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ITINERARIO -->
+  <section id="itinerario" class="section section-cream">
+    <div class="container narrow reveal">
+      <div class="text-center">
+        <p class="section-subtitle">Momentos especiales</p>
+        <h2 class="section-title">Itinerario del Día</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-time">13:30</span>
+          <div class="timeline-content">
+            <h4>Ceremonia Religiosa</h4>
+            <p>Parroquia Santiago Apóstol de El Paso (Plaza 27 de Mayo, lado norte).</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time">15:00</span>
+          <div class="timeline-content">
+            <h4>Recepción y Bienvenida</h4>
+            <p>Raquet Wally Anghelo (Calle Forrestal, Av. Tercera, zona Amancayas).</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time">16:30</span>
+          <div class="timeline-content">
+            <h4>Almuerzo y Brindis</h4>
+            <p>Compartimos la mesa y celebramos juntos.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-time">18:30</span>
+          <div class="timeline-content">
+            <h4>Primer Baile &amp; Fiesta</h4>
+            <p>¡Música, baile y alegría para celebrar toda la noche!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CÓDIGO DE VESTIMENTA -->
+  <section id="vestimenta" class="section">
+    <div class="container narrow text-center reveal">
+      <p class="section-subtitle">Etiqueta</p>
+      <h2 class="section-title">Código de Vestimenta</h2>
+      <div class="card dress-card">
+        <p class="dress-type">Formal / Elegante</p>
+        <p>Agradecemos vestir con traje o vestido formal.</p>
+        <p class="dress-note">Por favor reservar el color blanco o marfil para la novia.</p>
+        <div class="palette">
+          <span class="swatch" style="background:#9e5b48" title="Terracota / Rosa Cobre"></span>
+          <span class="swatch" style="background:#d8a3a8" title="Rosa Empolvado"></span>
+          <span class="swatch" style="background:#5c6b57" title="Verde Olivo"></span>
+          <span class="swatch" style="background:#b89b6a" title="Dorado Suave"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="footer-names" data-config="couple.fullNames">Aurelia &amp; Edwin</p>
+    <p class="footer-hashtag" data-config="couple.hashtag">#AureliaYEdwin2027</p>
+    <p class="footer-note" data-config="couple.closingNote">
+      Nuestra mayor alegría será compartir este momento especial con ustedes.
+    </p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
