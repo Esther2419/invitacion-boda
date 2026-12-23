@@ -120,8 +120,8 @@ export default function HomePage() {
             <line x1="740" y1="170" x2="670" y2="1145" stroke="#B89B6A" strokeWidth="0.9" opacity="0.45" />
           </svg>
 
-          {/* Arreglo floral acuarela izquierdo de la invitación física */}
-          <div className="pointer-events-none absolute top-16 -left-8 z-0 w-40 opacity-85 sm:top-10 sm:-left-6 sm:w-64 md:w-72">
+          {/* Arreglo floral acuarela izquierdo por encima */}
+          <div className="pointer-events-none absolute top-12 -left-8 z-20 w-36 sm:top-10 sm:-left-6 sm:w-64 md:w-72">
             <Image
               src="/images/flores-izquierda.jpg"
               alt="Arreglo floral de boda"
@@ -133,17 +133,17 @@ export default function HomePage() {
           </div>
 
           {/* Mariposas doradas decorativas */}
-          <MariposaDorada className="pointer-events-none absolute top-5 left-28 z-0 hidden w-24 opacity-85 sm:block" />
-          <MariposaDorada className="pointer-events-none absolute right-6 bottom-5 z-0 w-24 opacity-80 sm:w-28" />
+          <MariposaDorada className="pointer-events-none absolute top-5 left-28 z-20 hidden w-24 opacity-90 sm:block" />
+          <MariposaDorada className="pointer-events-none absolute right-6 bottom-5 z-20 w-24 opacity-85 sm:w-28" />
 
           {/* Contenido principal */}
           <div className="relative z-10 space-y-10">
-            {/* Primera sección con video detrás y efecto de tela traslúcida encima */}
+            {/* Primera sección oscura con video nítido y tipografía marfil/dorada de alto contraste */}
             <motion.header
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="relative mx-auto max-w-2xl overflow-hidden rounded-2xl border border-[#B89B6A]/40 px-4 py-8 text-center sm:px-10 sm:py-10"
+              className="relative ml-8 mr-0 max-w-2xl overflow-hidden rounded-2xl border border-[#C8A24A]/70 bg-[#23090E] px-4 py-9 text-center shadow-[0_14px_40px_rgba(35,9,14,0.28)] sm:ml-auto sm:px-10 sm:py-11"
             >
               {BODA_CONFIG.videoPareja && (
                 <div className="pointer-events-none absolute inset-0 z-0">
@@ -153,24 +153,24 @@ export default function HomePage() {
                     loop
                     muted
                     playsInline
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover opacity-90"
                   />
-                  {/* Capa efecto tela/organza marfil traslúcida encima del video */}
-                  <div className="absolute inset-0 bg-[#FDFBF7]/60 backdrop-blur-[1.5px]" />
+                  {/* Velo oscuro borgoña sutil para integrar el video y dar máximo contraste al texto */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#2A0A12]/55 via-[#1C070C]/40 to-[#2A0A12]/65" />
                 </div>
               )}
 
-              <div className="relative z-10 sm:pl-16 md:pl-20">
-                <p className="text-lg font-semibold text-[#A65E4E] sm:text-2xl">
+              <div className="relative z-10">
+                <p className="text-lg font-semibold tracking-[0.06em] text-[#E5C97B] drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] sm:text-2xl">
                   {BODA_CONFIG.fecha.mostrarFecha}
                 </p>
 
-                <p className="mx-auto mt-3 max-w-md text-base font-medium leading-relaxed text-[#2F2A26] sm:text-xl">
+                <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-[#FDFBF7] drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)] sm:text-xl">
                   {BODA_CONFIG.novios.fraseBienvenida}
                 </p>
 
               {/* Anillos entrelazados dorados */}
-              <div className="my-5 flex justify-center" aria-hidden="true">
+              <div className="my-5 flex justify-center drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]" aria-hidden="true">
                 <svg
                   width="76"
                   height="38"
@@ -182,25 +182,25 @@ export default function HomePage() {
                     cx="27"
                     cy="19"
                     r="14.5"
-                    stroke="#C8A24A"
+                    stroke="#E5C97B"
                     strokeWidth="2.4"
                   />
                   <circle
                     cx="49"
                     cy="19"
                     r="14.5"
-                    stroke="#C8A24A"
+                    stroke="#E5C97B"
                     strokeWidth="2.4"
                   />
                 </svg>
               </div>
 
-              {/* Nombres en serif cursiva mayúscula terracota */}
+              {/* Nombres en serif cursiva mayúscula dorado brillante */}
               <div className="relative inline-block">
-                <MariposaDorada className="pointer-events-none absolute top-1/2 -left-16 hidden w-20 -translate-y-1/2 opacity-80 sm:block" />
-                <h1 className="flex flex-col items-center font-serif-elegant text-4xl font-medium tracking-[0.14em] text-[#A65E4E] italic sm:text-6xl">
+                <MariposaDorada className="pointer-events-none absolute top-1/2 -left-16 hidden w-20 -translate-y-1/2 opacity-90 sm:block" />
+                <h1 className="flex flex-col items-center font-serif-elegant text-4xl font-medium tracking-[0.14em] text-[#E5C97B] italic drop-shadow-[0_3px_10px_rgba(0,0,0,0.75)] sm:text-6xl">
                   <span>{BODA_CONFIG.novios.novia}</span>
-                  <span className="my-1 text-xl font-normal not-italic text-[#A65E4E] sm:text-2xl">
+                  <span className="my-1 text-xl font-normal not-italic text-[#FDFBF7]/90 sm:text-2xl">
                     Y
                   </span>
                   <span>{BODA_CONFIG.novios.novio}</span>
@@ -208,9 +208,9 @@ export default function HomePage() {
               </div>
 
               {/* Línea divisoria dorada */}
-              <div className="mx-auto my-6 h-px w-52 bg-[#B89B6A]/75" />
+              <div className="mx-auto my-6 h-px w-52 bg-gradient-to-r from-transparent via-[#E5C97B] to-transparent" />
 
-              <p className="mx-auto max-w-md text-base font-medium italic text-[#2F2A26] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)] sm:text-lg">
+              <p className="mx-auto max-w-md text-base italic text-[#FDFBF7]/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)] sm:text-lg">
                 {BODA_CONFIG.novios.notaCierre}
               </p>
               </div>
