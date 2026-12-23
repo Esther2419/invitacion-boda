@@ -138,35 +138,56 @@ export default function HomePage() {
 
           {/* Contenido principal */}
           <div className="relative z-10 space-y-10">
-            {/* Primera sección con video de fondo sutil y elegante */}
+            {/* Primera sección con video de los novios en forma de corazón */}
             <motion.header
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="relative mx-auto max-w-2xl overflow-hidden rounded-2xl border border-[#B89B6A]/35 px-4 py-8 text-center sm:px-10 sm:py-10"
+              className="mx-auto max-w-xl rounded-2xl bg-[#FDFBF7]/80 px-4 pt-6 pb-4 text-center backdrop-blur-[2px] sm:bg-transparent sm:pl-24 sm:backdrop-blur-none md:pl-28"
             >
-              {BODA_CONFIG.videoPareja && (
-                <div className="pointer-events-none absolute inset-0 z-0">
-                  <video
-                    src={BODA_CONFIG.videoPareja}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-[#FDFBF7]/45" />
-                </div>
-              )}
-
-              <div className="relative z-10 sm:pl-16 md:pl-20">
-                <p className="text-lg font-semibold text-[#A65E4E] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)] sm:text-2xl">
+              <div className="relative z-10">
+                <p className="text-lg font-medium text-[#A65E4E] sm:text-2xl">
                   {BODA_CONFIG.fecha.mostrarFecha}
                 </p>
 
-                <p className="mx-auto mt-3 max-w-md text-base font-medium leading-relaxed text-[#2F2A26] drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)] sm:text-xl">
+                <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-[#2F2A26] sm:text-xl">
                   {BODA_CONFIG.novios.fraseBienvenida}
                 </p>
+
+                {/* Video en forma de corazón con borde dorado */}
+                {BODA_CONFIG.videoPareja && (
+                  <div className="relative mx-auto my-5 h-52 w-56 sm:h-60 sm:w-64">
+                    <svg className="absolute h-0 w-0" aria-hidden="true">
+                      <defs>
+                        <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+                          <path d="M 0.5,0.92 C 0.25,0.75 0.04,0.56 0.04,0.34 C 0.04,0.17 0.17,0.06 0.31,0.06 C 0.40,0.06 0.47,0.12 0.50,0.20 C 0.53,0.12 0.60,0.06 0.69,0.06 C 0.83,0.06 0.96,0.17 0.96,0.34 C 0.96,0.56 0.75,0.75 0.50,0.92 Z" />
+                        </clipPath>
+                      </defs>
+                    </svg>
+                    <video
+                      src={BODA_CONFIG.videoPareja}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      style={{ clipPath: "url(#heartClip)" }}
+                      className="h-full w-full object-cover"
+                    />
+                    <svg
+                      viewBox="0 0 100 100"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 h-full w-full drop-shadow-[0_6px_14px_rgba(166,94,78,0.22)]"
+                    >
+                      <path
+                        d="M 50,92 C 25,75 4,56 4,34 C 4,17 17,6 31,6 C 40,6 47,12 50,20 C 53,12 60,6 69,6 C 83,6 96,17 96,34 C 96,56 75,75 50,92 Z"
+                        fill="none"
+                        stroke="#C8A24A"
+                        strokeWidth="2.2"
+                      />
+                    </svg>
+                  </div>
+                )}
 
               {/* Anillos entrelazados dorados */}
               <div className="my-5 flex justify-center" aria-hidden="true">
