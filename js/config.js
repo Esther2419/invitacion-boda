@@ -35,7 +35,7 @@ const WEDDING_CONFIG = {
       time: "13:30 hrs",
       place: "Parroquia Santiago Apóstol de El Paso",
       address: "Plaza 27 de Mayo, lado norte — El Paso, Quillacollo",
-      mapsUrl: "https://maps.google.com/?q=Parroquia+Santiago+Apostol+de+El+Paso+Quillacollo"
+      mapsUrl: "https://maps.app.goo.gl/rvw1LKW2TgRUeYe7A"
     },
     reception: {
       title: "Recepción",
