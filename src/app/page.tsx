@@ -7,13 +7,11 @@ import { BODA_CONFIG } from "@/config/boda";
 import PortadaSobre from "@/components/PortadaSobre";
 import Countdown from "@/components/Countdown";
 import DetallesBoda from "@/components/DetallesBoda";
-import AudioPlayer from "@/components/AudioPlayer";
 import ParejaAcuarela from "@/components/ParejaAcuarela";
 import { Mariposa3D, RacimoMariposas } from "@/components/Mariposa3D";
 
 export default function HomePage() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isOpened, setIsOpened] = useState(false);
 
   const handleOpenEnvelope = () => {
@@ -23,33 +21,12 @@ export default function HomePage() {
       audio.volume = 1;
       const playPromise = audio.play();
       if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            setIsPlaying(true);
-          })
-          .catch(() => {
-            setIsPlaying(false);
-          });
-      } else {
-        setIsPlaying(true);
+        playPromise.catch(() => {
+          // Ignorar si el navegador bloquea la reproducción automática
+        });
       }
     }
     setIsOpened(true);
-  };
-
-  const handleToggleMusic = async () => {
-    if (!audioRef.current) return;
-    if (audioRef.current.paused) {
-      try {
-        await audioRef.current.play();
-        setIsPlaying(true);
-      } catch {
-        // Sin archivo de audio disponible
-      }
-    } else {
-      audioRef.current.pause();
-      setIsPlaying(false);
-    }
   };
 
   return (
@@ -57,7 +34,6 @@ export default function HomePage() {
       <audio ref={audioRef} src={BODA_CONFIG.musica.src} loop preload="auto" />
 
       <PortadaSobre onOpen={handleOpenEnvelope} />
-      <AudioPlayer isPlaying={isPlaying} onToggle={handleToggleMusic} />
 
       <main className="paper-texture min-h-dvh px-3 py-6 sm:px-6 sm:py-10">
         {/* Tarjeta inspirada fielmente en la invitación física */}
@@ -186,6 +162,7 @@ export default function HomePage() {
               {/* Nombres en serif cursiva mayúscula terracota */}
               <div className="relative inline-block">
                 <Mariposa3D size={46} rotate={-14} delay={0.1} className="pointer-events-none absolute top-1/2 -left-14 hidden -translate-y-1/2 sm:block" />
+                <Mariposa3D size={34} rotate={18} delay={0.25} className="pointer-events-none absolute top-2 -right-12 hidden sm:block" />
                 <h1 className="flex flex-col items-center font-serif-elegant text-4xl font-medium tracking-[0.14em] text-[#A65E4E] italic sm:text-6xl">
                   <span>{BODA_CONFIG.novios.novio}</span>
                   <span className="my-1 text-xl font-normal not-italic text-[#A65E4E] sm:text-2xl">
@@ -230,7 +207,8 @@ export default function HomePage() {
               transition={{ duration: 0.7 }}
               className="relative mx-auto max-w-2xl border-y border-[#B89B6A]/45 px-4 py-7 text-center sm:px-8 sm:py-8"
             >
-              <Mariposa3D size={38} rotate={20} delay={0.2} className="pointer-events-none absolute -top-5 right-2 z-20" />
+              <RacimoMariposas className="pointer-events-none absolute -top-6 -left-3 z-20 scale-75 sm:-left-6 sm:scale-90" />
+              <Mariposa3D size={40} rotate={20} delay={0.2} className="pointer-events-none absolute -right-2 -bottom-4 z-20" />
               <blockquote className="text-base leading-relaxed italic text-[#2F2A26] sm:text-lg">
                 &ldquo;Más valen dos que uno, pues trabajando unidos les va mejor a ambos. Si uno cae, el otro lo levanta. En cambio, al que está solo le va muy mal cuando cae porque no hay quien lo ayude. Si dos se acuestan juntos, se darán calor, pero si alguien duerme solo, no habrá quién lo caliente. Uno solo puede ser vencido, pero dos se defienden mejor. Es que la cuerda de tres hilos no se rompe fácilmente.&rdquo;
               </blockquote>
@@ -258,7 +236,8 @@ export default function HomePage() {
             <DetallesBoda />
 
             {/* Pie de tarjeta con ilustración en acuarela al final */}
-            <footer className="border-t border-[#B89B6A]/40 pt-8 text-center">
+            <footer className="relative border-t border-[#B89B6A]/40 pt-8 text-center">
+              <Mariposa3D size={40} rotate={-16} delay={0.15} className="pointer-events-none absolute top-6 left-2 z-20 sm:left-10" />
               <ParejaAcuarela iniciar={isOpened} />
               <p className="text-3xl font-medium tracking-[0.12em] text-[#A65E4E] italic sm:text-4xl">
                 {BODA_CONFIG.novios.nombresCompletos}

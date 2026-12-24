@@ -3,10 +3,35 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { BODA_CONFIG, EventoDetalle } from "@/config/boda";
+import { Mariposa3D, RacimoMariposas } from "@/components/Mariposa3D";
 
-function EventCard({ evento }: { evento: EventoDetalle }) {
+function EventCard({
+  evento,
+  flipButterflies = false,
+}: {
+  evento: EventoDetalle;
+  flipButterflies?: boolean;
+}) {
   return (
-    <article className="border border-[#B89B6A]/45 bg-[#FDFBF7]/90 px-5 py-7 text-center sm:px-8 sm:py-8">
+    <article className="relative border border-[#B89B6A]/45 bg-[#FDFBF7]/90 px-5 py-7 text-center sm:px-8 sm:py-8">
+      <Mariposa3D
+        size={40}
+        rotate={flipButterflies ? -18 : 18}
+        delay={0.12}
+        className={`pointer-events-none absolute -top-5 z-20 ${
+          flipButterflies ? "-left-3" : "-right-3"
+        }`}
+      />
+      <Mariposa3D
+        size={30}
+        rotate={flipButterflies ? 14 : -14}
+        delay={0.3}
+        withSpecks={false}
+        className={`pointer-events-none absolute bottom-3 z-20 ${
+          flipButterflies ? "right-3" : "left-3"
+        }`}
+      />
+
       <h3 className="text-xl font-semibold tracking-[0.14em] text-[#2F2A26] uppercase sm:text-2xl">
         {evento.titulo}
       </h3>
@@ -49,43 +74,12 @@ function EventCard({ evento }: { evento: EventoDetalle }) {
 }
 
 export default function DetallesBoda() {
-  const handleAddToCalendar = () => {
-    const start = new Date(BODA_CONFIG.fecha.iso);
-    const end = new Date(start.getTime() + 6 * 60 * 60 * 1000);
-    const fmt = (d: Date) =>
-      d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-
-    const url = new URL("https://calendar.google.com/calendar/render");
-    url.searchParams.set("action", "TEMPLATE");
-    url.searchParams.set(
-      "text",
-      `Boda de ${BODA_CONFIG.novios.nombresCompletos}`
-    );
-    url.searchParams.set("dates", `${fmt(start)}/${fmt(end)}`);
-    url.searchParams.set("details", BODA_CONFIG.novios.fraseBienvenida);
-    url.searchParams.set(
-      "location",
-      `${BODA_CONFIG.eventos.ceremonia.lugar}, ${BODA_CONFIG.eventos.ceremonia.direccion}`
-    );
-    window.open(url.toString(), "_blank", "noopener,noreferrer");
-  };
-
   return (
     <div className="space-y-8">
       <section id="ubicaciones" className="grid gap-6 md:grid-cols-2">
         <EventCard evento={BODA_CONFIG.eventos.ceremonia} />
-        <EventCard evento={BODA_CONFIG.eventos.recepcion} />
+        <EventCard evento={BODA_CONFIG.eventos.recepcion} flipButterflies />
       </section>
-
-      <div className="text-center">
-        <button
-          type="button"
-          onClick={handleAddToCalendar}
-          className="inline-block w-full cursor-pointer border border-[#B89B6A] bg-transparent px-7 py-3 text-xs font-semibold tracking-[0.18em] text-[#2F2A26] uppercase transition hover:bg-[#5A0F1B] hover:border-[#5A0F1B] hover:text-[#FDFBF7] sm:w-auto"
-        >
-          Agendar en Google Calendar
-        </button>
-      </div>
 
       {/* Código de Vestimenta */}
       <motion.section
@@ -93,8 +87,16 @@ export default function DetallesBoda() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.65 }}
-        className="border border-[#B89B6A]/45 bg-[#FDFBF7]/90 px-6 py-8 text-center sm:px-8"
+        className="relative border border-[#B89B6A]/45 bg-[#FDFBF7]/90 px-6 py-8 text-center sm:px-8"
       >
+        <RacimoMariposas className="pointer-events-none absolute -top-6 -left-3 z-20 scale-75 sm:-left-6 sm:scale-95" />
+        <Mariposa3D
+          size={42}
+          rotate={18}
+          delay={0.22}
+          className="pointer-events-none absolute -right-3 bottom-3 z-20"
+        />
+
         <h3 className="text-3xl font-medium tracking-[0.06em] text-[#A65E4E] italic sm:text-4xl">
           Código de Vestimenta
         </h3>
