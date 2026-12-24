@@ -336,7 +336,27 @@ export default function HomePage() {
             {/* Contador Regresivo */}
             <Countdown />
 
-            {/* Divisoria floral horizontal entre cuenta regresiva y detalles */}
+            {/* Versículo bíblico: Eclesiastés 4:9-12 */}
+            <motion.section
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.7 }}
+              className="mx-auto max-w-2xl rounded-2xl border border-[#B89B6A]/55 bg-white/80 px-6 py-7 text-center shadow-xs sm:px-10 sm:py-9"
+            >
+              <p className="text-xs font-semibold tracking-[0.26em] text-[#B89B6A] uppercase">
+                Palabra de Bendición
+              </p>
+              <blockquote className="mt-3 text-base leading-relaxed italic text-[#2F2A26] sm:text-lg">
+                &ldquo;Más valen dos que uno, pues trabajando unidos les va mejor a ambos. Si uno cae, el otro lo levanta. En cambio, al que está solo le va muy mal cuando cae porque no hay quien lo ayude. Si dos se acuestan juntos, se darán calor, pero si alguien duerme solo, no habrá quién lo caliente. Uno solo puede ser vencido, pero dos se defienden mejor. Es que la cuerda de tres hilos no se rompe fácilmente.&rdquo;
+              </blockquote>
+              <div className="mx-auto my-4 h-px w-24 bg-[#B89B6A]/65" />
+              <cite className="block not-italic text-sm font-semibold tracking-[0.18em] text-[#A65E4E] uppercase">
+                Eclesiastés 4:9-12
+              </cite>
+            </motion.section>
+
+            {/* Divisoria floral horizontal entre versículo y detalles */}
             <div className="flex items-center justify-center gap-3 py-1" aria-hidden="true">
               <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B89B6A]/70 to-[#B89B6A]/70" />
               <div className="relative h-14 w-32 overflow-hidden sm:h-16 sm:w-40">
