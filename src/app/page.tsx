@@ -101,7 +101,14 @@ export default function HomePage() {
           <RacimoMariposas className="pointer-events-none absolute right-2 bottom-4 z-30 scale-90 sm:right-6 sm:bottom-6 sm:scale-100" />
 
           {/* Contenido principal */}
-          <div className="relative z-10 space-y-10">
+          <div className="relative z-10 space-y-8">
+            <div className="pt-2 text-center">
+              <p className="font-script text-4xl text-[#A65E4E] sm:text-5xl">
+                ¡Nos Casamos!
+              </p>
+              <div className="mx-auto mt-2 h-px w-24 bg-[#B89B6A]/70" />
+            </div>
+
             {/* Primera sección clara con video invertido en trazo sepia sobre papel marfil (sin fondo negro) */}
             <motion.header
               initial={{ opacity: 0, y: 18 }}
