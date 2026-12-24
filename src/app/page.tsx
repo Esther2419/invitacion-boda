@@ -120,7 +120,7 @@ export default function HomePage() {
             <line x1="740" y1="170" x2="670" y2="1145" stroke="#B89B6A" strokeWidth="0.9" opacity="0.45" />
           </svg>
 
-          {/* Flores alrededor de la tarjeta (izquierda, derecha y esquinas inferiores) */}
+          {/* Flores alrededor de todos los bordes de la tarjeta */}
           <div className="pointer-events-none absolute top-10 -left-7 z-20 w-36 sm:top-8 sm:-left-6 sm:w-64 md:w-72">
             <Image
               src="/images/flores-izquierda.png"
@@ -142,6 +142,58 @@ export default function HomePage() {
             />
           </div>
 
+          {/* Bordes florales laterales medios */}
+          <div className="pointer-events-none absolute top-[38%] -left-10 z-20 w-28 opacity-85 sm:-left-8 sm:w-44">
+            <Image
+              src="/images/flores-izquierda.png"
+              alt="Arreglo floral lateral izquierdo"
+              width={320}
+              height={680}
+              className="h-auto w-full -rotate-6 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+            />
+          </div>
+
+          <div className="pointer-events-none absolute top-[34%] -right-10 z-20 w-28 opacity-85 sm:-right-8 sm:w-44">
+            <Image
+              src="/images/flores-izquierda.png"
+              alt="Arreglo floral lateral derecho"
+              width={320}
+              height={680}
+              className="h-auto w-full scale-x-[-1] rotate-6 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+            />
+          </div>
+
+          <div className="pointer-events-none absolute top-[66%] -left-10 z-20 w-28 opacity-80 sm:-left-8 sm:w-44">
+            <Image
+              src="/images/flores-izquierda.png"
+              alt="Arreglo floral medio inferior izquierdo"
+              width={320}
+              height={680}
+              className="h-auto w-full scale-y-[-1] rotate-6 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+            />
+          </div>
+
+          <div className="pointer-events-none absolute top-[68%] -right-10 z-20 w-28 opacity-80 sm:-right-8 sm:w-44">
+            <Image
+              src="/images/flores-izquierda.png"
+              alt="Arreglo floral medio inferior derecho"
+              width={320}
+              height={680}
+              className="h-auto w-full rotate-[174deg] object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+            />
+          </div>
+
+          {/* Esquinas inferiores y borde superior/inferior */}
+          <div className="pointer-events-none absolute -top-24 left-1/2 z-20 w-28 -translate-x-1/2 -rotate-90 opacity-80 sm:-top-32 sm:w-40">
+            <Image
+              src="/images/flores-izquierda.png"
+              alt="Arreglo floral superior central"
+              width={320}
+              height={680}
+              className="h-auto w-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.16)]"
+            />
+          </div>
+
           <div className="pointer-events-none absolute bottom-10 -left-8 z-20 w-32 opacity-85 sm:bottom-8 sm:-left-6 sm:w-52">
             <Image
               src="/images/flores-izquierda.png"
@@ -159,6 +211,16 @@ export default function HomePage() {
               width={320}
               height={680}
               className="h-auto w-full rotate-180 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+            />
+          </div>
+
+          <div className="pointer-events-none absolute -bottom-24 left-1/2 z-20 w-28 -translate-x-1/2 rotate-90 opacity-80 sm:-bottom-32 sm:w-40">
+            <Image
+              src="/images/flores-izquierda.png"
+              alt="Arreglo floral inferior central"
+              width={320}
+              height={680}
+              className="h-auto w-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.16)]"
             />
           </div>
 
@@ -246,8 +308,38 @@ export default function HomePage() {
               </div>
             </motion.header>
 
+            {/* Divisoria floral horizontal entre portada y cuenta regresiva */}
+            <div className="flex items-center justify-center gap-3 py-1" aria-hidden="true">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B89B6A]/70 to-[#B89B6A]/70" />
+              <div className="relative h-14 w-32 overflow-hidden sm:h-16 sm:w-40">
+                <Image
+                  src="/images/flores-izquierda.png"
+                  alt=""
+                  width={180}
+                  height={360}
+                  className="mx-auto -mt-12 h-auto w-16 -rotate-90 object-contain sm:-mt-14 sm:w-20"
+                />
+              </div>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent via-[#B89B6A]/70 to-[#B89B6A]/70" />
+            </div>
+
             {/* Contador Regresivo */}
             <Countdown />
+
+            {/* Divisoria floral horizontal entre cuenta regresiva y detalles */}
+            <div className="flex items-center justify-center gap-3 py-1" aria-hidden="true">
+              <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#B89B6A]/70 to-[#B89B6A]/70" />
+              <div className="relative h-14 w-32 overflow-hidden sm:h-16 sm:w-40">
+                <Image
+                  src="/images/flores-izquierda.png"
+                  alt=""
+                  width={180}
+                  height={360}
+                  className="mx-auto -mt-12 h-auto w-16 rotate-90 object-contain sm:-mt-14 sm:w-20"
+                />
+              </div>
+              <div className="h-px flex-1 bg-gradient-to-l from-transparent via-[#B89B6A]/70 to-[#B89B6A]/70" />
+            </div>
 
             {/* Detalles del Evento (Ceremonia, Recepción, Vestimenta, QR) */}
             <DetallesBoda />
