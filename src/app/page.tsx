@@ -38,21 +38,8 @@ export default function HomePage() {
       <main className="paper-texture min-h-dvh px-3 py-6 sm:px-6 sm:py-10">
         {/* Tarjeta inspirada fielmente en la invitación física */}
         <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#B89B6A]/45 bg-[#FDFBF7] px-4 py-10 shadow-[0_20px_60px_rgba(47,42,38,0.1)] sm:px-10 sm:py-14">
-          {/* Marco geométrico dorado diagonal */}
-          <svg
-            className="pointer-events-none absolute inset-0 z-0 h-full w-full"
-            viewBox="0 0 800 1200"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <line x1="170" y1="68" x2="720" y2="14" stroke="#B89B6A" strokeWidth="1.4" opacity="0.8" />
-            <line x1="560" y1="10" x2="785" y2="210" stroke="#B89B6A" strokeWidth="1.4" opacity="0.8" />
-            <line x1="775" y1="145" x2="695" y2="1150" stroke="#B89B6A" strokeWidth="1.4" opacity="0.8" />
-            <line x1="720" y1="1120" x2="155" y2="1185" stroke="#B89B6A" strokeWidth="1.4" opacity="0.8" />
-            <line x1="185" y1="1180" x2="65" y2="920" stroke="#B89B6A" strokeWidth="1.4" opacity="0.7" />
-            <line x1="85" y1="980" x2="95" y2="260" stroke="#B89B6A" strokeWidth="1.2" opacity="0.55" />
-            <line x1="740" y1="170" x2="670" y2="1145" stroke="#B89B6A" strokeWidth="0.9" opacity="0.45" />
-          </svg>
+          {/* Marco interior fino dorado (sin líneas diagonales que crucen el texto) */}
+          <div className="pointer-events-none absolute inset-3 rounded-xl border border-[#B89B6A]/45 sm:inset-5" />
 
           {/* Arreglos florales equilibrados en las esquinas sin saturar */}
           <div className="pointer-events-none absolute top-10 -left-7 z-20 w-36 sm:top-8 sm:-left-6 sm:w-64 md:w-72">
