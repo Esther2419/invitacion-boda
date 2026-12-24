@@ -18,6 +18,77 @@ const PETALS = Array.from({ length: 16 }, (_, i) => ({
   color: ["#7A1424", "#C8A24A", "#E5C97B", "#D8A3A8"][i % 4],
 }));
 
+function CoronaMonograma() {
+  return (
+    <div className="relative flex h-28 w-28 items-center justify-center sm:h-32 sm:w-32">
+      <svg
+        viewBox="0 0 140 140"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
+        {/* Corona floral dorada alrededor de E | A */}
+        <circle
+          cx="70"
+          cy="70"
+          r="50"
+          stroke="#C8A24A"
+          strokeWidth="1.2"
+          strokeDasharray="3 3"
+          opacity="0.7"
+        />
+        <circle cx="70" cy="70" r="44" stroke="#B89B6A" strokeWidth="1" opacity="0.85" />
+        {/* Hojas y flores doradas de la corona */}
+        <path
+          d="M70 12 C56 16, 42 24, 30 38 C20 52, 16 70, 22 90 C28 108, 44 122, 66 126"
+          stroke="#B89B6A"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M70 12 C84 16, 98 24, 110 38 C120 52, 124 70, 118 90 C112 108, 96 122, 74 126"
+          stroke="#B89B6A"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+        />
+        {/* Detalles de pétalos y hojas */}
+        {[
+          [34, 34],
+          [22, 56],
+          [20, 78],
+          [32, 102],
+          [50, 118],
+          [106, 34],
+          [118, 56],
+          [120, 78],
+          [108, 102],
+          [90, 118],
+        ].map(([cx, cy], idx) => (
+          <circle
+            key={idx}
+            cx={cx}
+            cy={cy}
+            r={idx % 2 === 0 ? 4.2 : 3}
+            fill="#E5C97B"
+            stroke="#9A7843"
+            strokeWidth="0.9"
+          />
+        ))}
+        <circle cx="70" cy="14" r="4.5" fill="#C8A24A" />
+        <circle cx="70" cy="126" r="4" fill="#C8A24A" />
+      </svg>
+
+      {/* Iniciales E | A al centro de la corona */}
+      <div className="relative z-10 flex items-center gap-1.5 font-serif-elegant text-2xl font-semibold tracking-[0.06em] text-[#3A0810] sm:text-3xl">
+        <span>E</span>
+        <span className="h-6 w-px bg-[#C8A24A]" />
+        <span>A</span>
+      </div>
+    </div>
+  );
+}
+
 export default function PortadaSobre({ onOpen }: PortadaSobreProps) {
   const [isOpening, setIsOpening] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
@@ -58,42 +129,48 @@ export default function PortadaSobre({ onOpen }: PortadaSobreProps) {
         isOpening ? "pointer-events-none" : ""
       }`}
     >
-      {/* Tarjeta crema interior que se revela al abrir */}
-      <div className="paper-texture absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-        <div className="pointer-events-none absolute inset-4 border border-[#C8A24A]/75 sm:inset-6" />
-        <div className="pointer-events-none absolute inset-6 border border-[#C8A24A]/35 sm:inset-8" />
+      {/* Tarjeta crema interior visible en el centro y a través del calado */}
+      <div className="paper-texture absolute inset-0 flex flex-col items-center justify-between px-6 py-10 text-center sm:py-14">
+        <div className="pointer-events-none absolute inset-4 border border-[#C8A24A]/65 sm:inset-6" />
 
         <motion.div
-          initial={{ scale: 0.94, opacity: 0.9 }}
+          initial={{ scale: 0.96, opacity: 0.95 }}
           animate={
             isOpening
-              ? { scale: 1.06, opacity: 0 }
-              : { scale: 0.96, opacity: 0.95 }
+              ? { scale: 1.05, opacity: 0 }
+              : { scale: 1, opacity: 1 }
           }
           transition={{
-            duration: isOpening ? 0.95 : 0.5,
+            duration: isOpening ? 0.9 : 0.5,
             delay: isOpening ? 0.55 : 0,
             ease: "easeOut",
           }}
-          className="relative z-10 flex flex-col items-center"
+          className="relative z-10 flex h-full w-full max-w-md flex-col items-center justify-between py-4"
         >
-          <p className="text-xs font-semibold tracking-[0.32em] text-[#5A0F1B] uppercase sm:text-sm">
-            Nuestra Boda
-          </p>
-          <h2 className="font-script mt-2 text-6xl text-[#C8A24A] drop-shadow-[0_2px_10px_rgba(200,162,74,0.3)] sm:text-8xl">
-            {BODA_CONFIG.novios.iniciales}
-          </h2>
-          <div className="my-3 h-px w-28 bg-gradient-to-r from-transparent via-[#C8A24A] to-transparent" />
-          <p className="text-sm font-medium tracking-[0.22em] text-[#3A0810]/85 uppercase sm:text-base">
-            {BODA_CONFIG.novios.nombresCompletos}
-          </p>
-          <p className="mt-1 text-xs tracking-[0.24em] text-[#A65E4E] uppercase">
-            {BODA_CONFIG.fecha.mostrarFecha}
-          </p>
+          {/* Parte superior: Corona dorada con E | A */}
+          <div className="flex flex-col items-center pt-2">
+            <CoronaMonograma />
+            <p className="mt-2 text-[11px] font-semibold tracking-[0.26em] text-[#5A0F1B]/80 uppercase sm:text-xs">
+              Con la bendición de Dios
+            </p>
+          </div>
+
+          {/* Parte inferior visible bajo el encaje calado */}
+          <div className="space-y-1.5 pb-14 sm:pb-16">
+            <p className="text-xs font-semibold tracking-[0.24em] text-[#5A0F1B] uppercase sm:text-sm">
+              {BODA_CONFIG.fecha.mostrarFecha}
+            </p>
+            <p className="font-script text-3xl text-[#A65E4E] sm:text-4xl">
+              {BODA_CONFIG.novios.nombresCompletos}
+            </p>
+            <p className="text-xs tracking-[0.16em] text-[#3A0810]/75 uppercase">
+              {BODA_CONFIG.eventos.ceremonia.lugar}
+            </p>
+          </div>
         </motion.div>
       </div>
 
-      {/* Pétalos y destellos dorados al abrir */}
+      {/* Pétalos al abrir */}
       {isOpening && (
         <div className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
           {PETALS.map((p) => (
@@ -119,7 +196,7 @@ export default function PortadaSobre({ onOpen }: PortadaSobreProps) {
         </div>
       )}
 
-      {/* Solapa Izquierda */}
+      {/* Solapa Izquierda en color vino con corte láser calado real (SVG Mask) */}
       <motion.div
         initial={{ rotateY: 0, x: "0%", opacity: 1 }}
         animate={
@@ -137,55 +214,61 @@ export default function PortadaSobre({ onOpen }: PortadaSobreProps) {
         className="absolute top-0 left-0 z-20 h-full w-1/2"
       >
         <svg
-          className="h-full w-full drop-shadow-[10px_0_24px_rgba(15,2,5,0.65)]"
-          viewBox="0 0 240 600"
+          className="h-full w-full drop-shadow-[8px_0_18px_rgba(20,2,5,0.45)]"
+          viewBox="0 0 260 640"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="velvetLeft" x1="0" y1="0" x2="1" y2="1">
+            <linearGradient id="winePaperL" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stopColor="#6D1322" />
               <stop offset="55%" stopColor="#5A0F1B" />
               <stop offset="100%" stopColor="#3A0810" />
             </linearGradient>
-            <pattern
-              id="laserLaceLeft"
-              width="60"
-              height="80"
-              patternUnits="userSpaceOnUse"
-            >
+            {/* Patrón de agujeros reales (negro = calado transparente, blanco = papel vino) */}
+            <pattern id="filigreeCutL" width="56" height="56" patternUnits="userSpaceOnUse">
+              <rect width="56" height="56" fill="white" />
+              <circle cx="28" cy="28" r="9" fill="black" />
+              <circle cx="11" cy="14" r="5.5" fill="black" />
+              <circle cx="45" cy="14" r="5.5" fill="black" />
+              <circle cx="11" cy="42" r="5.5" fill="black" />
+              <circle cx="45" cy="42" r="5.5" fill="black" />
               <path
-                d="M5 10 C30 5, 45 25, 25 40 C5 55, 35 75, 55 65"
-                fill="none"
-                stroke="#5A0F1B"
-                strokeWidth="4.5"
-                strokeLinecap="round"
+                d="M28 4 C34 12, 34 18, 28 22 C22 18, 22 12, 28 4 Z"
+                fill="black"
               />
-              <circle cx="28" cy="20" r="6" fill="none" stroke="#5A0F1B" strokeWidth="3.2" />
-              <circle cx="42" cy="54" r="7" fill="none" stroke="#3A0810" strokeWidth="3.2" />
-              <path d="M12 68 Q28 52 46 68" fill="none" stroke="#3A0810" strokeWidth="2.8" />
+              <path
+                d="M28 52 C34 44, 34 38, 28 34 C22 38, 22 44, 28 52 Z"
+                fill="black"
+              />
             </pattern>
+            <mask id="laserMaskL">
+              {/* Base sólida vino */}
+              <path
+                d="M0 0 L118 0 C172 65, 224 148, 248 265 C228 365, 178 465, 128 640 L0 640 Z"
+                fill="white"
+              />
+              {/* Zona de encaje calado en el borde curvo */}
+              <path
+                d="M78 0 C145 72, 198 158, 226 265 C202 365, 152 465, 96 640 L145 640 C198 468, 245 366, 256 265 C242 152, 190 66, 134 0 Z"
+                fill="url(#filigreeCutL)"
+              />
+            </mask>
           </defs>
+
+          <rect width="260" height="640" fill="url(#winePaperL)" mask="url(#laserMaskL)" />
+          {/* Borde sutil de filigrana dorada */}
           <path
-            d="M0 0 L155 0 C215 90, 225 190, 178 300 C225 410, 215 510, 155 600 L0 600 Z"
-            fill="url(#velvetLeft)"
-          />
-          <path
-            d="M130 0 C192 90, 202 190, 155 300 C202 410, 192 510, 130 600 L218 600 C240 500, 240 100, 218 0 Z"
-            fill="url(#laserLaceLeft)"
-            opacity="0.96"
-          />
-          <path
-            d="M153 0 C214 90, 224 190, 176 300 C224 410, 214 510, 153 600"
+            d="M120 0 C174 66, 225 149, 248 265 C228 365, 178 465, 130 640"
             fill="none"
-            stroke="#E5C97B"
-            strokeWidth="1.6"
-            opacity="0.8"
+            stroke="#C8A24A"
+            strokeWidth="1.4"
+            opacity="0.65"
           />
         </svg>
       </motion.div>
 
-      {/* Solapa Derecha */}
+      {/* Solapa Derecha en color vino con corte láser calado real (SVG Mask) */}
       <motion.div
         initial={{ rotateY: 0, x: "0%", opacity: 1 }}
         animate={
@@ -203,70 +286,72 @@ export default function PortadaSobre({ onOpen }: PortadaSobreProps) {
         className="absolute top-0 right-0 z-20 h-full w-1/2"
       >
         <svg
-          className="h-full w-full drop-shadow-[-10px_0_24px_rgba(15,2,5,0.65)]"
-          viewBox="0 0 240 600"
+          className="h-full w-full drop-shadow-[-8px_0_18px_rgba(20,2,5,0.45)]"
+          viewBox="0 0 260 640"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="velvetRight" x1="1" y1="0" x2="0" y2="1">
+            <linearGradient id="winePaperR" x1="1" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#6D1322" />
               <stop offset="55%" stopColor="#5A0F1B" />
               <stop offset="100%" stopColor="#3A0810" />
             </linearGradient>
-            <pattern
-              id="laserLaceRight"
-              width="60"
-              height="80"
-              patternUnits="userSpaceOnUse"
-            >
+            <pattern id="filigreeCutR" width="56" height="56" patternUnits="userSpaceOnUse">
+              <rect width="56" height="56" fill="white" />
+              <circle cx="28" cy="28" r="9" fill="black" />
+              <circle cx="11" cy="14" r="5.5" fill="black" />
+              <circle cx="45" cy="14" r="5.5" fill="black" />
+              <circle cx="11" cy="42" r="5.5" fill="black" />
+              <circle cx="45" cy="42" r="5.5" fill="black" />
               <path
-                d="M55 10 C30 5, 15 25, 35 40 C55 55, 25 75, 5 65"
-                fill="none"
-                stroke="#5A0F1B"
-                strokeWidth="4.5"
-                strokeLinecap="round"
+                d="M28 4 C34 12, 34 18, 28 22 C22 18, 22 12, 28 4 Z"
+                fill="black"
               />
-              <circle cx="32" cy="20" r="6" fill="none" stroke="#5A0F1B" strokeWidth="3.2" />
-              <circle cx="18" cy="54" r="7" fill="none" stroke="#3A0810" strokeWidth="3.2" />
-              <path d="M48 68 Q32 52 14 68" fill="none" stroke="#3A0810" strokeWidth="2.8" />
+              <path
+                d="M28 52 C34 44, 34 38, 28 34 C22 38, 22 44, 28 52 Z"
+                fill="black"
+              />
             </pattern>
+            <mask id="laserMaskR">
+              <path
+                d="M260 0 L142 0 C88 65, 36 148, 12 265 C32 365, 82 465, 132 640 L260 640 Z"
+                fill="white"
+              />
+              <path
+                d="M182 0 C115 72, 62 158, 34 265 C58 365, 108 465, 164 640 L115 640 C62 468, 15 366, 4 265 C18 152, 70 66, 126 0 Z"
+                fill="url(#filigreeCutR)"
+              />
+            </mask>
           </defs>
+
+          <rect width="260" height="640" fill="url(#winePaperR)" mask="url(#laserMaskR)" />
           <path
-            d="M240 0 L85 0 C25 90, 15 190, 62 300 C15 410, 25 510, 85 600 L240 600 Z"
-            fill="url(#velvetRight)"
-          />
-          <path
-            d="M110 0 C48 90, 38 190, 85 300 C38 410, 48 510, 110 600 L22 600 C0 500, 0 100, 22 0 Z"
-            fill="url(#laserLaceRight)"
-            opacity="0.96"
-          />
-          <path
-            d="M87 0 C26 90, 16 190, 64 300 C16 410, 26 510, 87 600"
+            d="M140 0 C86 66, 35 149, 12 265 C32 365, 82 465, 130 640"
             fill="none"
-            stroke="#E5C97B"
-            strokeWidth="1.6"
-            opacity="0.8"
+            stroke="#C8A24A"
+            strokeWidth="1.4"
+            opacity="0.65"
           />
         </svg>
       </motion.div>
 
-      {/* Cintas izquierda y derecha que se desatan hacia los lados */}
+      {/* Cintas de satén vino horizontales */}
       <motion.div
         initial={{ x: "0%", opacity: 1 }}
         animate={isOpening ? { x: "-105%", opacity: 0 } : { x: "0%", opacity: 1 }}
         transition={{ duration: 0.42, delay: isOpening ? 0.08 : 0, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-1/2 left-0 z-30 h-11 w-1/2 -translate-y-1/2 border-y border-[#E5C97B]/85 bg-gradient-to-b from-[#3A0810] via-[#751626] to-[#3A0810] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:h-14"
+        className="pointer-events-none absolute top-[43%] left-0 z-30 h-11 w-1/2 -translate-y-1/2 border-y border-[#E5C97B]/65 bg-gradient-to-b from-[#3A0810] via-[#7A1424] to-[#3A0810] shadow-[0_8px_22px_rgba(0,0,0,0.45)] sm:h-14"
       />
       <motion.div
         initial={{ x: "0%", opacity: 1 }}
         animate={isOpening ? { x: "105%", opacity: 0 } : { x: "0%", opacity: 1 }}
         transition={{ duration: 0.42, delay: isOpening ? 0.08 : 0, ease: "easeInOut" }}
-        className="pointer-events-none absolute top-1/2 right-0 z-30 h-11 w-1/2 -translate-y-1/2 border-y border-[#E5C97B]/85 bg-gradient-to-b from-[#3A0810] via-[#751626] to-[#3A0810] shadow-[0_8px_24px_rgba(0,0,0,0.45)] sm:h-14"
+        className="pointer-events-none absolute top-[43%] right-0 z-30 h-11 w-1/2 -translate-y-1/2 border-y border-[#E5C97B]/65 bg-gradient-to-b from-[#3A0810] via-[#7A1424] to-[#3A0810] shadow-[0_8px_22px_rgba(0,0,0,0.45)] sm:h-14"
       />
 
-      {/* Contenedor centrado fijo para el lazo (evita conflicto de translate con Framer Motion) */}
-      <div className="pointer-events-none absolute top-1/2 left-1/2 z-40 w-52 -translate-x-1/2 -translate-y-[44%] sm:w-64">
+      {/* Lazo de satén vino con broche central de perlas y dorado (igual a la foto) */}
+      <div className="pointer-events-none absolute top-[43%] left-1/2 z-40 w-56 -translate-x-1/2 -translate-y-[38%] sm:w-72">
         <motion.div
           animate={
             isOpening
@@ -276,78 +361,87 @@ export default function PortadaSobre({ onOpen }: PortadaSobreProps) {
           transition={{ duration: 0.36, ease: "easeInOut" }}
         >
           <motion.div
-            animate={isOpening ? { scale: 1 } : { scale: [1, 1.045, 1] }}
+            animate={isOpening ? { scale: 1 } : { scale: [1, 1.035, 1] }}
             transition={
               isOpening
                 ? { duration: 0.2 }
-                : { duration: 2.5, repeat: Infinity, ease: "easeInOut" }
+                : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
             }
           >
             <svg
-              viewBox="0 0 240 175"
+              viewBox="0 0 260 165"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="h-auto w-full drop-shadow-[0_14px_26px_rgba(0,0,0,0.6)]"
+              className="h-auto w-full drop-shadow-[0_14px_24px_rgba(0,0,0,0.55)]"
             >
               <defs>
-                <linearGradient id="satinBurgundy" x1="0" y1="0" x2="1" y2="1">
+                <linearGradient id="satinBow" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stopColor="#8C1A2D" />
                   <stop offset="50%" stopColor="#5A0F1B" />
                   <stop offset="100%" stopColor="#3A0810" />
                 </linearGradient>
-                <linearGradient id="goldHeart" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#FFF4C4" />
-                  <stop offset="50%" stopColor="#E5C97B" />
-                  <stop offset="100%" stopColor="#C8A24A" />
-                </linearGradient>
+                <radialGradient id="pearlGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="60%" stopColor="#F5ECE2" />
+                  <stop offset="100%" stopColor="#CBB9A8" />
+                </radialGradient>
               </defs>
 
+              {/* Colas largas del moño */}
               <path
-                d="M110 66 L54 148 L82 135 L94 156 L118 72 Z"
-                fill="url(#satinBurgundy)"
+                d="M118 68 L42 146 L72 136 L86 154 L126 74 Z"
+                fill="url(#satinBow)"
                 stroke="#C8A24A"
+                strokeWidth="0.9"
+              />
+              <path
+                d="M142 68 L218 146 L188 136 L174 154 L134 74 Z"
+                fill="url(#satinBow)"
+                stroke="#C8A24A"
+                strokeWidth="0.9"
+              />
+
+              {/* Lazos izquierdo y derecho */}
+              <path
+                d="M122 58 C78 16, 18 22, 24 62 C30 96, 88 86, 122 68 Z"
+                fill="url(#satinBow)"
+                stroke="#E5C97B"
                 strokeWidth="1.1"
               />
               <path
-                d="M130 66 L186 148 L158 135 L146 156 L122 72 Z"
-                fill="url(#satinBurgundy)"
-                stroke="#C8A24A"
+                d="M138 58 C182 16, 242 22, 236 62 C230 96, 172 86, 138 68 Z"
+                fill="url(#satinBow)"
+                stroke="#E5C97B"
                 strokeWidth="1.1"
               />
-              <path
-                d="M114 60 C74 16, 22 26, 28 62 C34 94, 84 86, 114 66 Z"
-                fill="url(#satinBurgundy)"
+
+              {/* Broche floral de perlas y cristales dorados al centro */}
+              <circle cx="130" cy="63" r="22" fill="#C8A24A" opacity="0.9" />
+              {[
+                [130, 46],
+                [145, 55],
+                [145, 71],
+                [130, 80],
+                [115, 71],
+                [115, 55],
+              ].map(([cx, cy], idx) => (
+                <circle
+                  key={idx}
+                  cx={cx}
+                  cy={cy}
+                  r="7.2"
+                  fill="url(#pearlGrad)"
+                  stroke="#B89B6A"
+                  strokeWidth="0.8"
+                />
+              ))}
+              <circle
+                cx="130"
+                cy="63"
+                r="7.8"
+                fill="url(#pearlGrad)"
                 stroke="#E5C97B"
-                strokeWidth="1.4"
-              />
-              <path
-                d="M126 60 C166 16, 218 26, 212 62 C206 94, 156 86, 126 66 Z"
-                fill="url(#satinBurgundy)"
-                stroke="#E5C97B"
-                strokeWidth="1.4"
-              />
-              <rect
-                x="108"
-                y="49"
-                width="24"
-                height="28"
-                rx="8"
-                fill="url(#satinBurgundy)"
-                stroke="#E5C97B"
-                strokeWidth="1.5"
-              />
-              <circle cx="120" cy="80" r="4.5" stroke="#E5C97B" strokeWidth="2" fill="none" />
-              <path
-                d="M110 92 C104 84, 92 86, 92 95 C92 104, 110 116, 110 116 C110 116, 128 104, 128 95 C128 86, 116 84, 110 92 Z"
-                stroke="url(#goldHeart)"
-                strokeWidth="3.5"
-                fill="none"
-              />
-              <path
-                d="M130 92 C124 84, 112 86, 112 95 C112 104, 130 116, 130 116 C130 116, 148 104, 148 95 C148 86, 136 84, 130 92 Z"
-                stroke="url(#goldHeart)"
-                strokeWidth="3.5"
-                fill="none"
+                strokeWidth="1.2"
               />
             </svg>
           </motion.div>
@@ -359,9 +453,9 @@ export default function PortadaSobre({ onOpen }: PortadaSobreProps) {
         initial={{ opacity: 0, y: 10 }}
         animate={isOpening ? { opacity: 0, y: 14 } : { opacity: 1, y: 0 }}
         transition={{ duration: 0.35 }}
-        className="pointer-events-none absolute bottom-8 left-1/2 z-40 -translate-x-1/2"
+        className="pointer-events-none absolute bottom-5 left-1/2 z-40 -translate-x-1/2"
       >
-        <span className="inline-block rounded-full border border-[#E5C97B]/75 bg-[#3A0810]/90 px-6 py-2.5 text-xs font-medium tracking-[0.22em] whitespace-nowrap text-[#E5C97B] uppercase shadow-xl sm:text-sm">
+        <span className="inline-block rounded-full border border-[#E5C97B]/80 bg-[#3A0810]/92 px-6 py-2 text-xs font-medium tracking-[0.22em] whitespace-nowrap text-[#E5C97B] uppercase shadow-xl sm:text-sm">
           Toca para abrir
         </span>
       </motion.div>
