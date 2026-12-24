@@ -96,9 +96,9 @@ export default function HomePage() {
             />
           </div>
 
-          {/* Mariposas 3D champán/dorado ubicadas de forma sutil */}
-          <RacimoMariposas className="pointer-events-none absolute top-4 left-20 z-30 hidden sm:block" />
-          <RacimoMariposas className="pointer-events-none absolute right-2 bottom-4 z-30 scale-90 sm:right-6 sm:bottom-6 sm:scale-100" />
+          {/* Mariposas 3D champán/dorado visibles en móvil y escritorio */}
+          <RacimoMariposas className="pointer-events-none absolute top-2 left-2 z-30 scale-75 sm:top-4 sm:left-20 sm:scale-100" />
+          <RacimoMariposas className="pointer-events-none absolute right-2 bottom-4 z-30 scale-75 sm:right-6 sm:bottom-6 sm:scale-100" />
 
           {/* Contenido principal */}
           <div className="relative z-10 space-y-8">
