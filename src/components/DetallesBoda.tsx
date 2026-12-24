@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { CalendarPlus, Clock, MapPin } from "lucide-react";
 import { BODA_CONFIG, EventoDetalle } from "@/config/boda";
+import { Mariposa3D, RacimoMariposas } from "@/components/Mariposa3D";
 
 function EventCard({
   evento,
@@ -13,7 +14,8 @@ function EventCard({
   etiqueta: string;
 }) {
   return (
-    <article className="rounded-2xl border border-[#B89B6A]/45 bg-white/90 p-5 text-center shadow-xs sm:p-7">
+    <article className="relative rounded-2xl border border-[#B89B6A]/45 bg-white/90 p-5 text-center shadow-xs sm:p-7">
+      <Mariposa3D size={40} rotate={16} delay={0.1} className="pointer-events-none absolute -top-4 -right-3 z-20" />
       <p className="text-xs font-semibold tracking-[0.24em] text-[#B89B6A] uppercase">
         {etiqueta}
       </p>
@@ -106,8 +108,10 @@ export default function DetallesBoda() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.65 }}
-        className="rounded-2xl border border-[#B89B6A]/45 bg-white/85 p-6 text-center shadow-xs backdrop-blur-xs sm:p-8"
+        className="relative rounded-2xl border border-[#B89B6A]/45 bg-white/85 p-6 text-center shadow-xs backdrop-blur-xs sm:p-8"
       >
+        <RacimoMariposas className="pointer-events-none absolute -top-6 -left-4 z-20 scale-75 sm:-left-6 sm:scale-90" />
+        <Mariposa3D size={38} rotate={18} delay={0.2} className="pointer-events-none absolute -right-3 bottom-3 z-20" />
         <p className="text-xs font-semibold tracking-[0.24em] text-[#B89B6A] uppercase">
           Etiqueta
         </p>

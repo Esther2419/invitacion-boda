@@ -9,6 +9,7 @@ import Countdown from "@/components/Countdown";
 import DetallesBoda from "@/components/DetallesBoda";
 import AudioPlayer from "@/components/AudioPlayer";
 import ParejaAcuarela from "@/components/ParejaAcuarela";
+import { Mariposa3D, RacimoMariposas } from "@/components/Mariposa3D";
 
 function MariposaDorada({ className = "" }: { className?: string }) {
   return (
@@ -234,9 +235,10 @@ export default function HomePage() {
             />
           </div>
 
-          {/* Mariposas doradas decorativas */}
-          <MariposaDorada className="pointer-events-none absolute top-5 left-28 z-20 hidden w-24 opacity-90 sm:block" />
-          <MariposaDorada className="pointer-events-none absolute right-6 bottom-5 z-20 w-24 opacity-85 sm:w-28" />
+          {/* Mariposas 3D champán/dorado con sombra como papel recortado en las secciones */}
+          <RacimoMariposas className="pointer-events-none absolute top-4 left-20 z-30 hidden sm:block" />
+          <Mariposa3D size={44} rotate={-18} delay={0.15} className="pointer-events-none absolute top-6 right-5 z-30 sm:hidden" />
+          <RacimoMariposas className="pointer-events-none absolute right-2 bottom-4 z-30 scale-90 sm:right-6 sm:bottom-6 sm:scale-100" />
 
           {/* Contenido principal */}
           <div className="relative z-10 space-y-10">
@@ -342,8 +344,10 @@ export default function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.7 }}
-              className="mx-auto max-w-2xl rounded-2xl border border-[#B89B6A]/55 bg-white/80 px-6 py-7 text-center shadow-xs sm:px-10 sm:py-9"
+              className="relative mx-auto max-w-2xl rounded-2xl border border-[#B89B6A]/55 bg-white/80 px-6 py-7 text-center shadow-xs sm:px-10 sm:py-9"
             >
+              <RacimoMariposas className="pointer-events-none absolute -top-7 -left-5 z-20 scale-75 sm:-left-8 sm:scale-90" />
+              <Mariposa3D size={42} rotate={20} delay={0.25} className="pointer-events-none absolute -right-3 -bottom-4 z-20" />
               <p className="text-xs font-semibold tracking-[0.26em] text-[#B89B6A] uppercase">
                 Palabra de Bendición
               </p>
