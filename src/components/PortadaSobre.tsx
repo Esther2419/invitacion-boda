@@ -350,8 +350,16 @@ export default function PortadaSobre({ onOpen }: PortadaSobreProps) {
         className="pointer-events-none absolute top-[43%] right-0 z-30 h-11 w-1/2 -translate-y-1/2 border-y border-[#E5C97B]/65 bg-gradient-to-b from-[#3A0810] via-[#7A1424] to-[#3A0810] shadow-[0_8px_22px_rgba(0,0,0,0.45)] sm:h-14"
       />
 
-      {/* Lazo de satén vino con broche central de perlas y dorado (igual a la foto) */}
-      <div className="pointer-events-none absolute top-[43%] left-1/2 z-40 w-56 -translate-x-1/2 -translate-y-[38%] sm:w-72">
+      {/* Lazo de satén vino con broche central de perlas y dorado (botón principal en el centro) */}
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          handleOpen();
+        }}
+        aria-label="Abrir invitación y reproducir música"
+        className="absolute top-[43%] left-1/2 z-40 w-56 -translate-x-1/2 -translate-y-[38%] cursor-pointer bg-transparent p-0 focus:outline-none sm:w-72"
+      >
         <motion.div
           animate={
             isOpening
@@ -446,7 +454,7 @@ export default function PortadaSobre({ onOpen }: PortadaSobreProps) {
             </svg>
           </motion.div>
         </motion.div>
-      </div>
+      </button>
 
       {/* Indicación inferior */}
       <motion.div

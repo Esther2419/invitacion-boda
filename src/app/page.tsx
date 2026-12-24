@@ -68,15 +68,25 @@ export default function HomePage() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isOpened, setIsOpened] = useState(false);
 
-  const handleOpenEnvelope = async () => {
-    setIsOpened(true);
-    if (!BODA_CONFIG.musica.habilitada || !audioRef.current) return;
-    try {
-      await audioRef.current.play();
-      setIsPlaying(true);
-    } catch {
-      // Si aún no existe el mp3 en public/audio/cancion.mp3, ignorar silenciosamente
+  const handleOpenEnvelope = () => {
+    const audio = audioRef.current;
+    if (BODA_CONFIG.musica.habilitada && audio) {
+      audio.muted = false;
+      audio.volume = 1;
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            setIsPlaying(true);
+          })
+          .catch(() => {
+            setIsPlaying(false);
+          });
+      } else {
+        setIsPlaying(true);
+      }
     }
+    setIsOpened(true);
   };
 
   const handleToggleMusic = async () => {
