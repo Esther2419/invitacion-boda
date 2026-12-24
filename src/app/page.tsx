@@ -78,7 +78,7 @@ export default function HomePage() {
             <line x1="740" y1="170" x2="670" y2="1145" stroke="#B89B6A" strokeWidth="0.9" opacity="0.45" />
           </svg>
 
-          {/* Flores alrededor de todos los bordes de la tarjeta */}
+          {/* Arreglos florales equilibrados en las esquinas sin saturar */}
           <div className="pointer-events-none absolute top-10 -left-7 z-20 w-36 sm:top-8 sm:-left-6 sm:w-64 md:w-72">
             <Image
               src="/images/flores-izquierda.png"
@@ -86,105 +86,42 @@ export default function HomePage() {
               width={320}
               height={680}
               priority
-              className="h-auto w-full object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.28)]"
+              className="h-auto w-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.22)]"
             />
           </div>
 
-          <div className="pointer-events-none absolute -top-6 -right-8 z-20 w-32 opacity-90 sm:-top-8 sm:-right-8 sm:w-52">
+          <div className="pointer-events-none absolute -top-6 -right-8 z-20 w-28 opacity-85 sm:-top-8 sm:-right-8 sm:w-44">
             <Image
               src="/images/flores-izquierda.png"
               alt="Arreglo floral superior derecho"
               width={320}
               height={680}
-              className="h-auto w-full scale-x-[-1] rotate-12 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.2)]"
+              className="h-auto w-full scale-x-[-1] rotate-12 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.16)]"
             />
           </div>
 
-          {/* Bordes florales laterales medios */}
-          <div className="pointer-events-none absolute top-[38%] -left-10 z-20 w-28 opacity-85 sm:-left-8 sm:w-44">
-            <Image
-              src="/images/flores-izquierda.png"
-              alt="Arreglo floral lateral izquierdo"
-              width={320}
-              height={680}
-              className="h-auto w-full -rotate-6 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
-            />
-          </div>
-
-          <div className="pointer-events-none absolute top-[34%] -right-10 z-20 w-28 opacity-85 sm:-right-8 sm:w-44">
-            <Image
-              src="/images/flores-izquierda.png"
-              alt="Arreglo floral lateral derecho"
-              width={320}
-              height={680}
-              className="h-auto w-full scale-x-[-1] rotate-6 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
-            />
-          </div>
-
-          <div className="pointer-events-none absolute top-[66%] -left-10 z-20 w-28 opacity-80 sm:-left-8 sm:w-44">
-            <Image
-              src="/images/flores-izquierda.png"
-              alt="Arreglo floral medio inferior izquierdo"
-              width={320}
-              height={680}
-              className="h-auto w-full scale-y-[-1] rotate-6 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
-            />
-          </div>
-
-          <div className="pointer-events-none absolute top-[68%] -right-10 z-20 w-28 opacity-80 sm:-right-8 sm:w-44">
-            <Image
-              src="/images/flores-izquierda.png"
-              alt="Arreglo floral medio inferior derecho"
-              width={320}
-              height={680}
-              className="h-auto w-full rotate-[174deg] object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
-            />
-          </div>
-
-          {/* Esquinas inferiores y borde superior/inferior */}
-          <div className="pointer-events-none absolute -top-24 left-1/2 z-20 w-28 -translate-x-1/2 -rotate-90 opacity-80 sm:-top-32 sm:w-40">
-            <Image
-              src="/images/flores-izquierda.png"
-              alt="Arreglo floral superior central"
-              width={320}
-              height={680}
-              className="h-auto w-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.16)]"
-            />
-          </div>
-
-          <div className="pointer-events-none absolute bottom-10 -left-8 z-20 w-32 opacity-85 sm:bottom-8 sm:-left-6 sm:w-52">
+          <div className="pointer-events-none absolute bottom-6 -left-8 z-20 w-28 opacity-80 sm:bottom-6 sm:-left-6 sm:w-44">
             <Image
               src="/images/flores-izquierda.png"
               alt="Arreglo floral inferior izquierdo"
               width={320}
               height={680}
-              className="h-auto w-full scale-y-[-1] object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+              className="h-auto w-full scale-y-[-1] object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.16)]"
             />
           </div>
 
-          <div className="pointer-events-none absolute bottom-6 -right-8 z-20 w-32 opacity-85 sm:bottom-6 sm:-right-6 sm:w-52">
+          <div className="pointer-events-none absolute bottom-6 -right-8 z-20 w-28 opacity-80 sm:bottom-6 sm:-right-6 sm:w-44">
             <Image
               src="/images/flores-izquierda.png"
               alt="Arreglo floral inferior derecho"
               width={320}
               height={680}
-              className="h-auto w-full rotate-180 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+              className="h-auto w-full rotate-180 object-contain drop-shadow-[0_6px_12px_rgba(0,0,0,0.16)]"
             />
           </div>
 
-          <div className="pointer-events-none absolute -bottom-24 left-1/2 z-20 w-28 -translate-x-1/2 rotate-90 opacity-80 sm:-bottom-32 sm:w-40">
-            <Image
-              src="/images/flores-izquierda.png"
-              alt="Arreglo floral inferior central"
-              width={320}
-              height={680}
-              className="h-auto w-full object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.16)]"
-            />
-          </div>
-
-          {/* Mariposas 3D champán/dorado con sombra como papel recortado en las secciones */}
+          {/* Mariposas 3D champán/dorado ubicadas de forma sutil */}
           <RacimoMariposas className="pointer-events-none absolute top-4 left-20 z-30 hidden sm:block" />
-          <Mariposa3D size={44} rotate={-18} delay={0.15} className="pointer-events-none absolute top-6 right-5 z-30 sm:hidden" />
           <RacimoMariposas className="pointer-events-none absolute right-2 bottom-4 z-30 scale-90 sm:right-6 sm:bottom-6 sm:scale-100" />
 
           {/* Contenido principal */}
@@ -291,18 +228,13 @@ export default function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.7 }}
-              className="relative mx-auto max-w-2xl rounded-2xl border border-[#B89B6A]/55 bg-white/80 px-6 py-7 text-center shadow-xs sm:px-10 sm:py-9"
+              className="relative mx-auto max-w-2xl border-y border-[#B89B6A]/45 px-4 py-7 text-center sm:px-8 sm:py-8"
             >
-              <RacimoMariposas className="pointer-events-none absolute -top-7 -left-5 z-20 scale-75 sm:-left-8 sm:scale-90" />
-              <Mariposa3D size={42} rotate={20} delay={0.25} className="pointer-events-none absolute -right-3 -bottom-4 z-20" />
-              <p className="text-xs font-semibold tracking-[0.26em] text-[#B89B6A] uppercase">
-                Palabra de Bendición
-              </p>
-              <blockquote className="mt-3 text-base leading-relaxed italic text-[#2F2A26] sm:text-lg">
+              <Mariposa3D size={38} rotate={20} delay={0.2} className="pointer-events-none absolute -top-5 right-2 z-20" />
+              <blockquote className="text-base leading-relaxed italic text-[#2F2A26] sm:text-lg">
                 &ldquo;Más valen dos que uno, pues trabajando unidos les va mejor a ambos. Si uno cae, el otro lo levanta. En cambio, al que está solo le va muy mal cuando cae porque no hay quien lo ayude. Si dos se acuestan juntos, se darán calor, pero si alguien duerme solo, no habrá quién lo caliente. Uno solo puede ser vencido, pero dos se defienden mejor. Es que la cuerda de tres hilos no se rompe fácilmente.&rdquo;
               </blockquote>
-              <div className="mx-auto my-4 h-px w-24 bg-[#B89B6A]/65" />
-              <cite className="block not-italic text-sm font-semibold tracking-[0.18em] text-[#A65E4E] uppercase">
+              <cite className="mt-4 block not-italic text-xs font-semibold tracking-[0.22em] text-[#A65E4E] uppercase sm:text-sm">
                 Eclesiastés 4:9-12
               </cite>
             </motion.section>

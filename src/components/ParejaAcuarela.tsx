@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Heart } from "lucide-react";
 
 interface ParejaAcuarelaProps {
   iniciar: boolean;
@@ -14,27 +13,12 @@ export default function ParejaAcuarela({ iniciar }: ParejaAcuarelaProps) {
       className="relative mx-auto my-4 flex h-48 w-full max-w-sm items-end justify-center overflow-hidden sm:h-56 sm:max-w-md"
       aria-label="Ilustración animada de Edwin y Aurelia encontrándose"
     >
-      {/* Suelo sutil dorado bajo los novios */}
       <motion.div
         initial={{ scaleX: 0, opacity: 0 }}
         animate={iniciar ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
         transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
         className="absolute bottom-2 h-px w-56 bg-gradient-to-r from-transparent via-[#B89B6A]/70 to-transparent"
       />
-
-      {/* Corazón dorado que aparece al encontrarse */}
-      <motion.div
-        initial={{ scale: 0, opacity: 0, y: 12 }}
-        animate={
-          iniciar
-            ? { scale: [0, 1.2, 1], opacity: 1, y: 0 }
-            : { scale: 0, opacity: 0, y: 12 }
-        }
-        transition={{ duration: 0.7, delay: 1.85, ease: "easeOut" }}
-        className="absolute top-3 left-1/2 z-20 -translate-x-1/2"
-      >
-        <Heart className="h-5 w-5 fill-[#E5C97B]/60 stroke-[#A65E4E]" />
-      </motion.div>
 
       {/* Novia caminando desde la izquierda hacia el centro */}
       <motion.div
