@@ -4,7 +4,6 @@ export interface EventoDetalle {
   lugar: string;
   direccion: string;
   mapsUrl: string;
-  embedQuery: string;
   imagenSrc?: string;
 }
 
@@ -21,7 +20,6 @@ export interface BodaConfig {
   fecha: {
     iso: string;
     mostrarFecha: string;
-    dia: string;
     ubicacionCorta: string;
   };
   musica: {
@@ -37,13 +35,6 @@ export interface BodaConfig {
   vestimenta: {
     tipo: string;
     descripcion: string;
-    nota: string;
-    paleta: Array<{ nombre: string; hex: string }>;
-  };
-  qr: {
-    titulo: string;
-    subtitulo: string;
-    imagenSrc: string | null;
     nota: string;
   };
 }
@@ -63,7 +54,6 @@ export const BODA_CONFIG: BodaConfig = {
   fecha: {
     iso: "2027-01-02T13:30:00",
     mostrarFecha: "Sábado 2 de enero de 2027",
-    dia: "Sábado",
     ubicacionCorta: "El Paso, Quillacollo — Cochabamba",
   },
   musica: {
@@ -79,7 +69,6 @@ export const BODA_CONFIG: BodaConfig = {
       lugar: "Parroquia Santiago Apóstol de El Paso",
       direccion: "Plaza 27 de Mayo, lado norte — El Paso, Quillacollo",
       mapsUrl: "https://maps.app.goo.gl/rvw1LKW2TgRUeYe7A",
-      embedQuery: "-17.3376929,-66.2653156",
       imagenSrc: "/images/iglesia.jpg",
     },
     recepcion: {
@@ -88,24 +77,11 @@ export const BODA_CONFIG: BodaConfig = {
       lugar: "Raquet Wally Anghelo",
       direccion: "Av. Tercera, entre Av. Forestal y Calle Concepción, Cochabamba",
       mapsUrl: "https://maps.app.goo.gl/YNGNnLRLhERXe1q88",
-      embedQuery: "-17.3833254,-66.093231",
     },
   },
   vestimenta: {
     tipo: "Formal / Elegante",
     descripcion: "Agradecemos vestir con traje o vestido formal.",
     nota: "Por favor reservar el color blanco o marfil para la novia.",
-    paleta: [
-      { nombre: "Terracota", hex: "#A65E4E" },
-      { nombre: "Rosa Empolvado", hex: "#D8A3A8" },
-      { nombre: "Verde Olivo", hex: "#5C6B57" },
-      { nombre: "Dorado Suave", hex: "#B89B6A" },
-    ],
-  },
-  qr: {
-    titulo: "Código QR de Ubicación",
-    subtitulo: "Escanea para abrir la ubicación o compartir esta invitación",
-    imagenSrc: null,
-    nota: "Espacio reservado para tu código QR personalizado",
   },
 };

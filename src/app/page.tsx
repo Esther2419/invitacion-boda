@@ -11,59 +11,6 @@ import AudioPlayer from "@/components/AudioPlayer";
 import ParejaAcuarela from "@/components/ParejaAcuarela";
 import { Mariposa3D, RacimoMariposas } from "@/components/Mariposa3D";
 
-function MariposaDorada({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 90 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className={className}
-    >
-      {/* Trazo punteado decorativo */}
-      <path
-        d="M6 48 C18 28, 36 22, 48 34 C56 42, 68 38, 78 24"
-        stroke="#B89B6A"
-        strokeWidth="1"
-        strokeDasharray="2 3"
-        strokeLinecap="round"
-      />
-      {/* Mariposa dorada */}
-      <g transform="translate(50,12) rotate(12)">
-        <path
-          d="M12 12 C4 2, 0 8, 4 14 C7 18, 11 15, 12 12 Z"
-          stroke="#B89B6A"
-          strokeWidth="1.2"
-          fill="#E5C97B"
-          fillOpacity="0.3"
-        />
-        <path
-          d="M12 12 C20 2, 24 8, 20 14 C17 18, 13 15, 12 12 Z"
-          stroke="#B89B6A"
-          strokeWidth="1.2"
-          fill="#E5C97B"
-          fillOpacity="0.3"
-        />
-        <path
-          d="M12 13 C6 15, 5 22, 9 23 C11 23, 12 18, 12 13 Z"
-          stroke="#B89B6A"
-          strokeWidth="1.1"
-          fill="#E5C97B"
-          fillOpacity="0.25"
-        />
-        <path
-          d="M12 13 C18 15, 19 22, 15 23 C13 23, 12 18, 12 13 Z"
-          stroke="#B89B6A"
-          strokeWidth="1.1"
-          fill="#E5C97B"
-          fillOpacity="0.25"
-        />
-        <line x1="12" y1="8" x2="12" y2="23" stroke="#9A7843" strokeWidth="1.1" />
-      </g>
-    </svg>
-  );
-}
-
 export default function HomePage() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -301,7 +248,7 @@ export default function HomePage() {
 
               {/* Nombres en serif cursiva mayúscula terracota */}
               <div className="relative inline-block">
-                <MariposaDorada className="pointer-events-none absolute top-1/2 -left-16 hidden w-20 -translate-y-1/2 opacity-90 sm:block" />
+                <Mariposa3D size={46} rotate={-14} delay={0.1} className="pointer-events-none absolute top-1/2 -left-14 hidden -translate-y-1/2 sm:block" />
                 <h1 className="flex flex-col items-center font-serif-elegant text-4xl font-medium tracking-[0.14em] text-[#A65E4E] italic sm:text-6xl">
                   <span>{BODA_CONFIG.novios.novio}</span>
                   <span className="my-1 text-xl font-normal not-italic text-[#A65E4E] sm:text-2xl">
