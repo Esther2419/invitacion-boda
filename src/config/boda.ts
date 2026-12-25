@@ -32,11 +32,6 @@ export interface BodaConfig {
     ceremonia: EventoDetalle;
     recepcion: EventoDetalle;
   };
-  vestimenta: {
-    tipo: string;
-    descripcion: string;
-    nota: string;
-  };
 }
 
 export const BODA_CONFIG: BodaConfig = {
@@ -78,10 +73,5 @@ export const BODA_CONFIG: BodaConfig = {
       direccion: "Av. Tercera, entre Av. Forestal y Calle Concepción, Cochabamba",
       mapsUrl: "https://maps.app.goo.gl/YNGNnLRLhERXe1q88",
     },
-  },
-  vestimenta: {
-    tipo: "Formal / Elegante",
-    descripcion: "Agradecemos vestir con traje o vestido formal.",
-    nota: "Por favor reservar el color blanco o marfil para la novia.",
   },
 };

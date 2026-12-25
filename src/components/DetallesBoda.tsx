@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { BODA_CONFIG, EventoDetalle } from "@/config/boda";
-import { Mariposa3D, RacimoMariposas } from "@/components/Mariposa3D";
+import { Mariposa3D } from "@/components/Mariposa3D";
 
 function EventCard({
   evento,
@@ -75,52 +74,9 @@ function EventCard({
 
 export default function DetallesBoda() {
   return (
-    <div className="space-y-8">
-      <section id="ubicaciones" className="grid gap-6 md:grid-cols-2">
-        <EventCard evento={BODA_CONFIG.eventos.ceremonia} />
-        <EventCard evento={BODA_CONFIG.eventos.recepcion} flipButterflies />
-      </section>
-
-      {/* Código de Vestimenta */}
-      <motion.section
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.65 }}
-        className="relative border border-[#B89B6A]/45 bg-[#FDFBF7]/90 px-6 py-8 text-center sm:px-8"
-      >
-        <RacimoMariposas className="pointer-events-none absolute -top-6 -left-3 z-20 scale-75 sm:-left-6 sm:scale-95" />
-        <Mariposa3D
-          size={42}
-          rotate={18}
-          delay={0.22}
-          className="pointer-events-none absolute -right-3 bottom-3 z-20"
-        />
-
-        <h3 className="text-3xl font-medium tracking-[0.06em] text-[#A65E4E] italic sm:text-4xl">
-          Código de Vestimenta
-        </h3>
-
-        <div className="mx-auto my-4 w-44 sm:w-52">
-          <Image
-            src="/images/vestimenta.png"
-            alt="Código de vestimenta formal"
-            width={220}
-            height={220}
-            className="h-auto w-full object-contain mix-blend-multiply"
-          />
-        </div>
-
-        <p className="text-xl font-semibold text-[#2F2A26]">
-          {BODA_CONFIG.vestimenta.tipo}
-        </p>
-        <p className="mt-1 text-base text-[#2F2A26]/80">
-          {BODA_CONFIG.vestimenta.descripcion}
-        </p>
-        <p className="mt-1 text-sm italic text-[#A65E4E]">
-          {BODA_CONFIG.vestimenta.nota}
-        </p>
-      </motion.section>
-    </div>
+    <section id="ubicaciones" className="grid gap-6 md:grid-cols-2">
+      <EventCard evento={BODA_CONFIG.eventos.ceremonia} />
+      <EventCard evento={BODA_CONFIG.eventos.recepcion} flipButterflies />
+    </section>
   );
 }
